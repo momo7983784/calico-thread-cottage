@@ -451,15 +451,20 @@ rc.restore();
 const tvBar=document.createElement('div');tvBar.className='care';tvBar.style.marginTop='8px';
 for(const [id,handler]of [['tvPower',toggleTelevision],['tvChannel',nextTelevisionChannel]]){const button=document.createElement('button');button.id=id;button.type='button';button.onclick=handler;tvBar.append(button)}
 room.insertAdjacentElement('afterend',tvBar);updateTVControls();
+const roomArrangement=document.createElement('section');roomArrangement.className='room-arrangement';roomArrangement.setAttribute('aria-label','房间搭配');
+const arrangementTitle=document.createElement('h3');arrangementTitle.textContent='房间搭配';
+const arrangementNote=document.createElement('p');arrangementNote.className='quiet-note';arrangementNote.textContent='在这里更换已拥有的地板、装卸护墙板。更多地板可在杂货铺兑换。';
+const arrangementControls=document.createElement('div');arrangementControls.className='care';
+roomArrangement.append(arrangementTitle,arrangementNote,arrangementControls);$('closetGrid').before(roomArrangement);
 const panelButton=document.createElement('button');panelButton.type='button';panelButton.id='wallPanelToggle';
 function updatePanelButton(){panelButton.textContent=state.roomWainscot===true?'拆下护墙板':'装上护墙板';panelButton.setAttribute('aria-pressed',String(state.roomWainscot===true))}
-panelButton.onclick=()=>{state.roomWainscot=state.roomWainscot!==true;save();updatePanelButton();drawRoom(performance.now())};tvBar.append(panelButton);updatePanelButton();
+panelButton.onclick=()=>{state.roomWainscot=state.roomWainscot!==true;save();updatePanelButton();drawRoom(performance.now())};arrangementControls.append(panelButton);updatePanelButton();
 
 
 const floorOptions={original:'原木地板（免费）'};
 const floorLabel=document.createElement('label');floorLabel.textContent='地板 ';const floorSelect=document.createElement('select');floorSelect.id='roomFloor';floorSelect.setAttribute('aria-label','小屋地板');
 for(const [value,label]of Object.entries(floorOptions))floorSelect.add(new Option(label,value));
-floorSelect.onchange=()=>{const g=byGood[floorSelect.value];if(g?.slot==='floor'&&state.inventory[g.id]>0)state.equipped.floor={source:'shop',id:g.id};else{state.equipped.floor=null;state.roomFloor=floorSelect.value}save();renderShop();drawRoom(performance.now())};floorLabel.append(floorSelect);tvBar.append(floorLabel);
+floorSelect.onchange=()=>{const g=byGood[floorSelect.value];if(g?.slot==='floor'&&state.inventory[g.id]>0)state.equipped.floor={source:'shop',id:g.id};else{state.equipped.floor=null;state.roomFloor=floorSelect.value}save();renderShop();drawRoom(performance.now())};floorLabel.append(floorSelect);arrangementControls.prepend(floorLabel);
 function drawRoomFloor(){
 const owned=goods.filter(g=>g.slot==='floor'&&state.inventory[g.id]>0),version=owned.map(g=>g.id).join(',');if(floorSelect.dataset.owned!==version){floorSelect.replaceChildren(...Object.entries(floorOptions).map(([v,n])=>new Option(n,v)),...owned.map(g=>new Option(g.name,g.id)));floorSelect.dataset.owned=version}
 const candidate=byGood[state.equipped.floor?.id],equipped=candidate?.slot==='floor'&&state.inventory[candidate.id]>0?candidate:null;
@@ -467,7 +472,11 @@ const kind=equipped?.floorBase||'original';floorSelect.value=equipped?equipped.i
 if(equipped&&!equipped.floorBase){rc.save();rc.translate(0,241);drawShopFloor(rc,equipped,640,119);rc.restore();return}
 
 rc.save();rc.beginPath();rc.rect(0,241,640,119);rc.clip();
-if(kind==='original'){box(0,241,640,119,'#ae8961');for(let y=242;y<360;y+=20)for(let x=-((y/20|0)%2)*48;x<640;x+=96){box(x+1,y+1,94,18,['#c8a77c','#ceb18c','#c4a179'][(Math.abs(x/48|0)+(y/20|0))%3]);box(x+5,y+3,84,1,'#e4cba4');box(x+16,y+12,16,1,'#a3835e44')}
+if(kind==='original'){
+box(0,241,640,119,'#cdb894');for(let row=0;row<6;row++)for(let col=-1;col<7;col++){
+const x=col*128+(row%2)*64,y=241+row*24;
+box(x+1,y+1,127,23,['#e4d0ad','#e8d5b6','#e1cdab'][(col+row+9)%3]);box(x+3,y+2,123,1,'#efdfc3');
+if((col+row)%3===0)box(x+34,y+15,23,1,'#c5ac851f');}
 }
 else if(kind==='cream'){
 box(0,241,640,119,'#e2d3b9');for(let row=0;row<6;row++)for(let col=0;col<20;col++){box(col*32+1,241+row*24+1,31,23,(col+row)%2?'#e8dcc6':'#faf1df');}
@@ -482,7 +491,7 @@ rc.restore();
 function drawRoom(t){
 updatePanelButton();
 rc.imageSmoothingEnabled=false;
-const wood='#896747',edge='#70563f',gold='#d6b47d',cream='#f4e8c9';
+const wood='#a68563',edge='#8b735b',gold='#d9bf93',cream='#fff3db';
 const wall=state.equipped.wall?.id,wallColor=wall==='wallRose'?'#d8aa95':wall==='wallSage'?'#b8c399':'#f7efdf';
 box(0,0,640,360,wallColor);drawHomeWall();
 // Plaster, exposed beams, and a consistent floor plane.
@@ -493,7 +502,7 @@ box(0,181,640,5,'#d5be86');}
 // A narrow oak skirting leaves the full wall available for woven wallpaper.
 box(0,237,640,4,'#c6a574');box(0,237,640,1,'#ead5ad');
 drawRoomFloor();
-box(0,0,640,12,wood);box(0,12,640,3,gold);box(0,15,640,4,'#5a3b2922');for(const x of [0,628]){box(x,0,12,242,wood);box(x+3,16,3,216,'#a77448');box(x+8,16,2,216,'#4f372b')}
+box(0,0,640,10,'#c7a77f');box(0,10,640,3,'#ead5b1');box(0,13,640,2,'#ddc7a7');for(const x of [0,631]){box(x,0,9,242,'#c7a77f');box(x+2,16,2,220,'#e3caa1')}
 // Full-height window, retaining the textile rails and unscaled pattern pixels.
 const win=furniturePalette('window');
 frameBox(36,30,143,207,'#8c795f',edge,2);frameBox(40,34,135,199,'#b4d4d5',cream,3);
@@ -513,16 +522,18 @@ for(const x of [207,418]){box(x-2,90,6,26,wood);box(x-6,110,14,4,gold);frameBox(
 // All floor textiles precede every freestanding object.
 drawFloorTextiles();
 
-// Television on the solid wall beside the window; cabinet feet meet the floor.
+// Cream doors, an oak top and a recessed open shelf under the TV.
 const tv=furniturePalette('tv');
-box(201,262,91,3,'#70563f22');
-for(const x of [207,281]){box(x,251,4,12,wood);box(x+1,253,2,8,tv.light)}
-frameBox(202,189,88,64,tv.light,wood,1);box(204,191,84,2,tv.trim);
-for(const x of [206,248]){frameBox(x,196,38,52,tv.light,tv.wood,1);box(x+2,198,34,1,tv.trim);box(x+29,219,3,6,wood)}
+box(202,261,88,3,'#70563f18');
+for(const x of [209,280]){box(x,249,4,13,wood);box(x,249,4,2,'#8b735b')}
+frameBox(202,188,88,65,tv.light,wood,1);box(204,190,84,2,tv.trim);
+frameBox(206,194,80,15,'#ab906c',wood,1);box(208,195,76,2,'#967d61');
+box(213,201,25,5,'#e7dbbd');box(215,198,20,3,'#a4b9a5');box(245,200,32,6,'#777b72');box(248,202,19,1,'#aeb9a6');
+for(const x of [206,247]){frameBox(x,212,39,36,tv.trim,tv.wood,1);box(x+3,215,33,1,'#fff7e6');box(x+16,227,6,2,wood);box(x+2,245,35,2,'#e4d6b9')}
 frameBox(199,184,94,6,tv.light,wood,1);box(201,185,90,2,tv.trim);
-frameBox(202,125,88,53,'#eee0c4','#ab8961',2);
+frameBox(202,125,88,53,'#f3e7d2','#9e8d75',2);
 drawInteractiveTV(t);
-box(245,175,3,1,'#c5d5b6');line(218,178,214,184,'#515952',2);line(274,178,278,184,'#515952',2);
+box(245,175,3,1,'#c5d5b6');line(218,178,214,184,'#73776a',2);line(274,178,278,184,'#73776a',2);
 
 // Rounded stepped upholstered silhouette using the same pixel grid as the cat.
 box(270,306,105,5,'#70563f22');
@@ -541,23 +552,34 @@ for(let y=262;y<297;y+=6){box(281,y,13,2,'#ccbc94');box(285,y,2,5,'#fff3d5')}
 for(let x=281;x<295;x+=3)box(x,299,1,5,'#f0e4c5');
 
 
-// Freestanding yarn cabinet: distinct legs, cubbies and lower storage.
+// Open oak dresser: yarn lives in baskets, with folded work and books.
 const st=furniturePalette('storage');
-box(487,277,126,4,'#70563f22');
-for(const x of [492,600])box(x,269,5,10,wood);
-frameBox(487,120,122,152,st.light,wood,2);
-box(492,114,112,6,wood);box(496,110,104,4,wood);
-box(494,117,108,3,st.trim);box(490,123,116,3,st.trim);
-for(let row=0;row<2;row++)for(let col=0;col<3;col++){
-const x=493+col*37,y=131+row*44;
-frameBox(x,y,33,39,'#f5ead4',st.wood,1);box(x+1,y+1,31,2,'#e6d4b7');
-const c=['#d7a79a','#dfbd7d','#a9bb95','#a7bec9','#bdacc5',st.cloth][row*3+col];
-// Stepped skeins use broad color clusters, with only a few visible strands.
-box(x+9,y+9,15,23,c);box(x+5,y+13,23,15,c);box(x+7,y+11,19,19,c);
-box(x+10,y+13,12,2,'#fff7e366');box(x+8,y+19,17,2,'#fff7e366');box(x+11,y+25,11,2,'#fff7e366');
-box(x,y+37,33,2,st.trim)}
-for(const x of [493,549]){frameBox(x,225,53,39,st.light,st.wood,1);box(x+3,228,47,2,st.trim);box(x+23,242,7,3,wood)}
-
+box(488,276,120,3,'#70563f18');
+for(const x of [493,599]){box(x,267,5,11,wood);box(x+1,270,2,6,st.light)}
+frameBox(487,124,122,148,st.light,wood,1);
+box(490,127,116,3,st.trim);frameBox(493,132,110,84,'#e9dcc2',st.wood,1);
+box(495,134,106,3,'#d7c3a3');box(495,138,2,74,'#deceb1');
+// One open upper shelf, a stack of folded wool and book spines.
+for(const [x,y,w,c] of [[502,163,36,'#b0bda4'],[504,158,32,'#f7ecd5'],[501,153,34,'#d8ada0']]){
+box(x,y,w,6,c);box(x+2,y,w-4,1,'#fff4de');box(x+2,y+5,w-4,1,'#a48e7222')}
+for(const [x,h,c] of [[548,25,'#bdc7ab'],[556,30,'#e5c18e'],[564,23,'#b9c6cc'],[572,28,'#d3a99a']]){box(x,171-h,6,h,c);box(x+1,172-h,1,h-3,'#fff3d377');box(x+1,166,4,1,'#f7ecd5')}
+box(582,155,14,15,'#f8efd8');box(584,153,10,2,'#d8c5a3');box(584,158,10,2,'#c5b995');
+box(492,171,112,4,st.wood);box(492,171,112,2,st.light);
+// Two wide baskets; soft yarn clusters peek out above their rims.
+for(const [x,c1,c2] of [[500,'#d5a899','#b6c7b1'],[550,'#d9bf8e','#b7c7ce']]){
+box(x+4,183,17,14,c1);box(x+2,186,21,9,c1);box(x+22,186,18,12,c2);box(x+25,183,11,3,c2);
+box(x+6,186,10,1,'#fff4dd88');box(x+26,188,9,1,'#fff4dd88');
+frameBox(x,194,46,18,'#cbb08a','#ad906d',1);box(x+1,194,44,3,'#e2c9a3');
+for(let yy=201;yy<212;yy+=5)box(x+2,yy,42,1,'#bda27f');
+for(let xx=x+5;xx<x+44;xx+=8)box(xx,198,1,13,'#ead5b1');
+box(x+17,200,12,5,'#f4ead3');box(x+20,202,6,1,'#b8a182')}
+box(491,215,114,4,st.wood);box(491,215,114,2,st.trim);
+for(const x of [493,549]){frameBox(x,224,53,40,st.trim,st.wood,1);box(x+3,227,47,1,'#fff8e9');box(x+3,261,47,1,'#e1d3b8');box(x+24,240,5,3,wood);box(x+25,240,3,1,'#d8bb83')}
+// Quiet pottery and a tiny trailing leaf on the dresser top.
+box(484,119,128,5,st.wood);box(486,119,124,2,st.trim);
+box(499,109,15,10,'#d6af9c');box(501,106,11,3,'#e5c1ac');box(502,110,2,6,'#efd6bf');
+box(506,98,2,10,'#889978');box(500,99,7,3,'#a8b394');box(507,94,7,4,'#93a787');
+box(567,114,29,5,'#bec8af');box(570,110,24,4,'#f3e5c8');
 
 // Compact desk next to storage, leaving clear floor space for the cat bed.
 const d=furniturePalette('desk');
@@ -570,13 +592,16 @@ for(let y=220;y<225;y+=2)box(402,y,8,1,'#baa98a');
 frameBox(455,215,10,11,d.cloth,wood,1);line(458,216,457,207,wood);line(462,216,464,208,gold);
 
 
-// Low rounded basket: back rim behind sleeping cat; front rim drawn afterwards.
+// A soft low nest: stepped oval cushion with a padded back and open front.
 const bed=furniturePalette('bed');
-box(511,330,96,4,'#70563f22');box(523,292,74,3,wood);
-frameBox(515,295,90,31,bed.light,wood,2);frameBox(510,301,100,20,bed.light,wood,2);
-frameBox(519,298,82,23,bed.cloth,bed.wood,1);box(524,300,72,4,bed.trim);box(526,297,68,3,bed.cloth);box(532,295,56,2,bed.cloth);
-for(let x=516;x<606;x+=6){box(x,314,2,11,bed.wood);box(x,315,2,1,bed.trim)}
-box(515,322,90,4,bed.light);box(519,326,82,2,wood);
+box(516,329,88,3,'#70563f18');
+box(526,295,69,3,'#b8ad91');box(518,298,85,4,'#b8ad91');box(513,302,95,19,'#b8ad91');
+box(520,300,81,5,bed.light);box(516,305,89,15,bed.light);
+box(528,299,64,3,bed.trim);box(522,304,76,3,bed.cloth);box(519,307,82,14,bed.cloth);
+box(524,308,72,11,'#e2d8bd');box(528,309,64,8,'#f5ebd4');
+box(513,315,7,7,bed.light);box(601,315,7,7,bed.light);
+box(518,320,85,7,bed.light);box(524,327,73,2,'#b8ad91');box(522,321,77,2,bed.trim);
+box(549,323,20,3,'#e7d3b5');box(557,323,3,2,'#c7b08e');
 
 // Yarn basket beside the chair.
 frameBox(397,283,38,30,'#bd915a',wood,2);for(let x=400;x<434;x+=5)box(x,287,2,24,'#e0b67a');for(let y=290;y<313;y+=5)box(399,y,34,1,'#8c623e');yarn(399,277,'#b86e62');yarn(416,275,themes[state.theme].color);box(396,288,40,3,gold);
@@ -585,7 +610,7 @@ if(state.equipped.plant)plant(198,235,.8);if(state.equipped.lamp){rc.save();rc.t
 if(state.equipped.shelf){frameBox(390,128,82,39,'#b68c5d',wood,2);const entries=collectionEntries().filter(g=>g.count).slice(0,3);entries.forEach((g,i)=>rc.drawImage(cachedArt(g),394+i*24,132,24,26));box(389,164,84,4,gold)}
 drawChristmasDecor(t);drawCat(t);
 if(!state.sleeping&&Math.abs(catX-320)<3){box(272,282,10,17,'#a2b489');box(361,282,10,17,'#a2b489');box(274,282,6,2,'#ced9b3');box(363,282,6,2,'#ced9b3')}
-if(state.sleeping&&Math.abs(catX-555)<3){box(515,320,92,7,bed.light);for(let x=518;x<605;x+=6)box(x,322,2,4,bed.wood)}drawBunny(t);drawCuteDetails(t);if(state.sleeping)box(0,0,640,360,'#28375222');
+if(state.sleeping&&Math.abs(catX-555)<3){box(518,320,85,7,bed.light);box(522,321,77,2,bed.trim);box(549,323,20,3,'#e7d3b5')}drawBunny(t);drawCuteDetails(t);if(state.sleeping)box(0,0,640,360,'#28375222');
 }
 function drawCuteDetails(t){
 if(activity==='eat'){for(let i=0;i<8;i++){if(t>activityEnd-2200&&i>3)continue;box(62+i%4*7,314+Math.floor(i/4)*3,4,2,'#9a633f')}}
@@ -604,15 +629,14 @@ for(const [x,y,c]of [[430,178,'#c05c48'],[443,199,'#e9c777'],[416,218,'#c05c48']
 for(const [x,y,w,c]of [[393,264,24,'#b35443'],[445,259,26,'#83936b']]){frameBox(x,y,w,17,c,'#74513a',1);box(x+w/2-2,y,4,17,'#edd09a');box(x,y+4,w,3,'#edd09a')}
 }
 function drawFloorTextiles(){
-// Floor → rug → contact shadows → furniture → pets. Rugs never cover furniture.
-const blue=!!state.equipped.rug,edge=blue?'#526f79':'#784535',cloth=blue?'#799ba5':'#aa5948',cream='#e6c995';
-box(213,275,232,70,'#58402b22');frameBox(210,271,232,70,cloth,edge,2);frameBox(215,276,222,60,cream,'#eed9ab',2);frameBox(225,285,202,42,cloth,edge,1);
-for(let x=220;x<436;x+=18){box(x,280,4,2,edge);box(x+1,278,2,6,edge);box(x,330,4,2,edge);box(x+1,328,2,6,edge)}
-for(let x=237;x<421;x+=28){box(x,302,8,3,cream);box(x+3,299,2,9,cream)}
-for(let x=214;x<441;x+=6){box(x,269,1,2,cream);box(x,341,1,3,cream)}
-box(394,311,44,5,'#57403133');
+const blue=!!state.equipped.rug,edge=blue?'#9daeb4':'#c6b797',cloth=blue?'#d5e0dd':'#eee4cb',band=blue?'#aabec0':'#b8c3a3';
+box(214,276,226,67,'#58402b12');frameBox(210,273,232,67,cloth,edge,1);
+box(214,277,224,2,band);box(214,334,224,2,band);
+for(const y of [282,330])for(let x=216;x<438;x+=8)box(x,y,4,1,band);
+for(let x=214;x<441;x+=4){box(x,270,1,3,edge);box(x,340,1,3,edge)}
+box(394,311,44,3,'#57403118');
 }
-function furniturePalette(slot){return furnitureThemes[byGood[state.equipped[slot]?.id]?.theme]||{wood:'#b38d64',light:'#dec19a',cloth:slot==='window'?'#e6b59a':slot==='bed'?'#f4e5cb':'#c6cca9',trim:'#f3e4c5'}}
+function furniturePalette(slot){return furnitureThemes[byGood[state.equipped[slot]?.id]?.theme]||{wood:'#b39a78',light:'#e0cbaa',cloth:slot==='window'?'#e8c3aa':slot==='bed'?'#eee3ca':'#b9c6aa',trim:'#f6eedb'}}
 // Tailored silhouettes share the album's stitch colors, rather than its flat shape.
 function wornPatch(g,x,y,w,h,sx=0,sy=0){for(let j=0;j<h;j+=3)for(let i=0;i<w;i+=3){box(x+i,y+j,Math.min(3,w-i),Math.min(3,h-j),stitchColor(g,sx+i/3,sy+j/3));box(x+i+1,y+j+1,1,1,'#fff4d733')}}
 function ssrPresentation(canvas,g){return canvas}
@@ -654,7 +678,7 @@ wornMotif(g,['cardigan','sailor','polo','halfzip'].includes(g.r)?-13:-7,-18,1);
 // Restore the original front paws and toes in front of the hem.
 for(let row=22;row<24;row++)for(let col=0;col<24;col++){const color=catColors[catPixels[row][col]];if(color)box(-36+col*3,-72+row*3,3,3,color)}
 }
-function drawCat(t){const knitting=state.running&&Math.abs(catX-320)<3,sleeping=state.sleeping&&Math.abs(catX-555)<3,walking=Math.abs(catX-catTarget)>3;const bob=reduceMotion.matches?0:walking?(Math.floor(t/150)%2)*2:knitting?(Math.floor(t/450)%2):0;rc.save();rc.translate(Math.round(catX),sleeping?304:294-bob);if(sleeping)rc.scale(1,.65);const gaze=!sleeping&&state.bunny.active&&Math.abs(bunnyDrawX-catX)<110?Math.sign(bunnyDrawX-catX):0,blink=!sleeping&&!reduceMotion.matches&&t%5300<120;const scale=3,startX=-36,startY=-72;box(-28,0,60,5,'#5b4d3933');for(let y=0;y<24;y++)for(let x=0;x<24;x++){const p=catPixels[y][x];if(!catColors[p])continue;let color=catColors[p];if(sleeping&&(p==='G'||p==='K'))color=catColors.W;box(startX+x*scale,startY+y*scale,scale,scale,color);if(p==='K'&&!sleeping){box(startX+x*scale,startY+y*scale,scale,scale,catColors.G);box(startX+x*scale+gaze,startY+y*scale+(blink?2:0),scale,blink?1:scale,catColors.K)}if(sleeping&&(p==='G'||p==='K')&&y===11)box(startX+x*scale,startY+y*scale+2,scale,1,catColors.D)}
+function drawCat(t){const knitting=state.running&&Math.abs(catX-320)<3,sleeping=state.sleeping&&Math.abs(catX-555)<3,walking=Math.abs(catX-catTarget)>3;const bob=reduceMotion.matches?0:walking?(Math.floor(t/150)%2)*2:knitting?(Math.floor(t/450)%2):0;rc.save();rc.translate(Math.round(catX),sleeping?317:294-bob);if(sleeping)rc.scale(1,.65);const gaze=!sleeping&&state.bunny.active&&Math.abs(bunnyDrawX-catX)<110?Math.sign(bunnyDrawX-catX):0,blink=!sleeping&&!reduceMotion.matches&&t%5300<120;const scale=3,startX=-36,startY=-72;box(-28,0,60,5,'#5b4d3933');for(let y=0;y<24;y++)for(let x=0;x<24;x++){const p=catPixels[y][x];if(!catColors[p])continue;let color=catColors[p];if(sleeping&&(p==='G'||p==='K'))color=catColors.W;box(startX+x*scale,startY+y*scale,scale,scale,color);if(p==='K'&&!sleeping){box(startX+x*scale,startY+y*scale,scale,scale,catColors.G);box(startX+x*scale+gaze,startY+y*scale+(blink?2:0),scale,blink?1:scale,catColors.K)}if(sleeping&&(p==='G'||p==='K')&&y===11)box(startX+x*scale,startY+y*scale+2,scale,1,catColors.D)}
 const head=state.equipped.head,body=state.equipped.body;if(body?.source==='shop'){if(body.id==='apron'){frameBox(-17,-29,35,29,'#7e9873','#617759',2);box(-9,-21,18,14,'#c1c9a1');box(-16,-31,4,8,'#dedbb8');box(14,-31,4,8,'#dedbb8')}else{box(-26,-33,52,15,'#8f91b3');box(-24,-18,13,18,'#8f91b3');box(13,-18,13,18,'#8f91b3');box(-19,-27,3,3,'#eee0a8');box(18,-25,3,3,'#eee0a8')}}else if(body?.source==='craft'){drawWornCraft(body,'body')}
 // Face is in front of every neck accessory, including shop garments.
 if(body){for(let y=0;y<=16;y++)for(let x=0;x<24;x++){const p=catPixels[y][x];let color=catColors[p];if(!color)continue;if(sleeping&&(p==='G'||p==='K'))color=catColors.W;box(-36+x*3,-72+y*3,3,3,color);if(p==='K'&&!sleeping){box(-36+x*3,-72+y*3,3,3,catColors.G);box(-36+x*3+gaze,-72+y*3+(blink?2:0),3,blink?1:3,catColors.K)}if(sleeping&&(p==='G'||p==='K')&&y===11)box(-36+x*3,-72+y*3+2,3,1,catColors.D)}}

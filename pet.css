@@ -42,3 +42,6 @@
 @media(max-width:450px){.collection{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px 10px}.card strong{font-size:12px}.card small{font-size:11px}.album-pagination{gap:10px}}
 
 .mail-area{display:flow-root;position:relative;isolation:isolate;clear:both}.postcards{padding:8px 0;gap:20px}.postcard{transform:none;min-width:0;max-width:100%}.tab-panel{position:relative;isolation:isolate}
+
+/* Room decoration controls belong with owned items, below the game scene. */
+.room-arrangement{margin:0 0 24px;padding:18px 20px;border:1px solid #dfd4bf;background:#faf6ed;border-radius:8px}.room-arrangement h3{margin:0 0 6px}.room-arrangement .care{align-items:end}.room-arrangement label{display:grid;gap:6px;min-width:210px}.room-arrangement select{max-width:100%}
