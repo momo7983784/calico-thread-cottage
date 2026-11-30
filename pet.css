@@ -45,3 +45,5 @@
 
 /* Room decoration controls belong with owned items, below the game scene. */
 .room-arrangement{margin:0 0 24px;padding:18px 20px;border:1px solid #dfd4bf;background:#faf6ed;border-radius:8px}.room-arrangement h3{margin:0 0 6px}.room-arrangement .care{align-items:end}.room-arrangement label{display:grid;gap:6px;min-width:210px}.room-arrangement select{max-width:100%}
+
+.shelf-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.shelf-slots label{min-width:0;display:grid;gap:8px;font-size:12px}.shelf-slots canvas{width:64px;height:64px;image-rendering:pixelated;background:#eee6d4;justify-self:center}.shelf-slots select{min-width:0;font-size:11px}@media(max-width:480px){.shelf-slots{grid-template-columns:1fr}.shelf-slots label{grid-template-columns:64px 1fr;align-items:center}.shelf-slots canvas{grid-column:1;grid-row:2}.shelf-slots select{grid-column:2;grid-row:2}}
