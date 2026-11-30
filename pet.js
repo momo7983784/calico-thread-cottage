@@ -82,6 +82,10 @@ const goods=[
 const furnitureThemes={holly:{name:'冬青圣诞',wood:'#80543d',light:'#bc8b59',cloth:'#9c443c',trim:'#d8b25e'},honey:{name:'蜂蜜木屋',wood:'#95704b',light:'#cfaa70',cloth:'#89976b',trim:'#f0dcb0'},moon:{name:'月夜奶油',wood:'#7d7b8b',light:'#c3bbc4',cloth:'#8c9fb9',trim:'#eee2c8'}};
 for(const [theme,p]of Object.entries(furnitureThemes))for(const [slot,label,price]of [['bed','软垫猫窝',45],['storage','毛线收纳柜',65],['tv','复古电视柜',85],['window','格窗与窗帘',55],['desk','编织书桌',75]])goods.push({id:theme+'_'+slot,name:p.name+' · '+label,type:'decor',slot,price,theme,color:p.cloth,desc:'单件兑换，可自由混搭。收起后恢复基础家具，已购家具可反复摆放。'});
 goods.push({id:'christmasTree',name:'星光圣诞树',type:'decor',slot:'festivalTree',price:80,color:'#527957',desc:'有金色星星、红果与礼物盒，摆在扶手椅右侧。'},{id:'christmasLights',name:'冬青彩灯花环',type:'decor',slot:'festivalLights',price:30,color:'#d9b564',desc:'沿墙挂起暖色彩灯，中央是一枚红蝴蝶结花环。'});
+for(const [id,label,desc]of [
+['honey_window','蜂蜜木屋 · 宽格木窗','暖木双扇、上方横窗与鼠尾草荷叶帘。换上自织窗帘，木窗造型仍保留。'],
+['holly_window','冬青圣诞 · 彩结格窗','奶油细分格、冬青彩结与红格纹帘。自织窗帘可单独替换布帘。'],
+['moon_window','月夜奶油 · 圆拱长窗','阶梯圆拱、扇形顶格与月牙吊饰，配雾蓝长帘。可搭配自织窗帘。']]){const g=goods.find(g=>g.id===id);g.name=label;g.desc=desc}
 const decorPrices={wall:360,rug:280,plant:100,lamp:240,shelf:480,bed:420,storage:640,tv:980,window:380,desk:780,festivalTree:1200,festivalLights:180};
 for(const g of goods)if(g.type==='decor')g.price=Math.round(decorPrices[g.slot]*(g.theme==='moon'?1.35:g.theme==='holly'?1.15:1)/10)*10;
 function craftReward(r,rank){return recipes[r].quick?0:Math.round(recipes[r].seconds/60*({R:1,SR:1.3,SSR:1.8}[rank]||1))}
@@ -198,7 +202,7 @@ const x=col*tile,y=row*tile;ctx.fillStyle=(row+col)%2?b:a;ctx.fillRect(x+1,y+1,t
 if(g.floorPattern==='weave'){ctx.fillStyle=seam;for(let j=tile/4;j<tile;j+=tile/4)ctx.fillRect(x+((row+col)%2?j:0),y+((row+col)%2?0:j),(row+col)%2?1:tile,(row+col)%2?tile:1)}
 if(g.floorPattern==='flower'){ctx.fillStyle=a;ctx.fillRect(x+1,y+1,tile-1,tile-1);const u=Math.max(1,tile/8);ctx.fillStyle=b;ctx.fillRect(x+tile/2-u,y+tile/2-2*u,2*u,4*u);ctx.fillRect(x+tile/2-2*u,y+tile/2-u,4*u,2*u);ctx.fillStyle=seam;ctx.fillRect(x+tile/2,y+tile/2,u,u)}
 }ctx.restore()}
-function productArt(g){const c=document.createElement('canvas');c.width=40;c.height=32;const x=c.getContext('2d');const rect=(a,b,w,h,color)=>{x.fillStyle=color;x.fillRect(a,b,w,h)};const ink='#6c5944';if(g.slot==='floor'){drawShopFloor(x,g,40,32);return c}if(g.id==='christmasTree'){rect(18,24,5,6,ink);for(let i=0;i<4;i++)rect(18-i*3,6+i*5,5+i*6,6,'#527957');rect(19,2,3,5,'#efcc70');rect(13,17,3,3,'#c47459');rect(24,22,3,3,'#efcc70');rect(5,26,9,6,'#b95546');return c}if(g.id==='christmasLights'){rect(7,8,26,2,ink);for(let i=8;i<33;i+=6)rect(i,10,3,4,i%2?'#b95546':'#e5bd65');rect(14,17,14,12,'#527957');rect(18,20,6,6,'#eee2c8');rect(18,17,5,3,'#b95546');return c}if(g.theme){const p=furnitureThemes[g.theme];rect(5,8,30,20,p.wood);rect(7,10,26,15,p.light);if(g.slot==='window'){rect(13,9,14,16,'#add1cf');rect(19,9,2,16,p.trim);rect(13,16,14,2,p.trim);rect(6,7,6,20,p.cloth);rect(28,7,6,20,p.cloth)}else if(g.slot==='tv'){rect(9,3,22,16,ink);rect(11,5,18,12,'#839d98');rect(8,24,24,2,p.trim)}else if(g.slot==='bed'){rect(8,12,24,12,p.cloth);rect(12,14,16,8,p.trim)}else if(g.slot==='desk'){rect(8,27,3,4,ink);rect(29,27,3,4,ink);rect(10,4,12,5,p.trim);rect(25,2,5,7,p.cloth)}else{rect(7,17,26,2,ink);for(let a=10;a<30;a+=7){rect(a,11,5,5,p.cloth);rect(a,21,5,4,p.trim)}}return c}if(g.type==='wear'){if(g.id==='bow'){rect(8,11,10,9,g.color);rect(22,11,10,9,g.color);rect(17,13,6,5,'#eed3c4');rect(10,12,3,3,'#ecc4c2')}else if(g.id==='beret'){rect(8,13,25,9,g.color);rect(12,9,17,5,g.color);rect(22,6,3,5,ink);rect(8,21,25,3,ink);rect(13,12,11,2,'#d9ae7b')}else{rect(12,6,16,19,g.color);rect(8,9,24,8,g.color);rect(14,7,12,3,'#e5d6ad');rect(17,15,6,7,'#ddcfaa');rect(12,25,16,2,ink)}}else if(g.type==='food'){if(g.id==='fish'){rect(7,17,27,6,'#c0c5b1');rect(12,12,15,8,g.color);rect(27,10,5,11,g.color);rect(14,14,2,2,ink);rect(16,15,8,1,'#d7e2d4')}else{rect(10,22,23,3,'#a7b5b4');rect(13,12,17,11,g.color);rect(16,8,11,5,g.color);rect(15,12,13,3,'#b97e50');rect(20,5,4,4,'#c37569')}}else if(g.slot==='wall'){rect(8,5,24,23,g.color);for(let a=10;a<32;a+=6)rect(a,5,1,23,'#ffffff55');rect(8,26,24,3,ink)}else if(g.slot==='rug'){rect(5,8,30,19,g.color);rect(8,11,24,13,'#d4d6b3');rect(11,14,18,7,g.color);for(let a=6;a<35;a+=4){rect(a,5,1,3,ink);rect(a,27,1,3,ink)}}else if(g.slot==='plant'){rect(15,19,13,10,'#b8805e');rect(20,7,3,14,'#67835d');rect(12,9,8,5,g.color);rect(23,4,8,6,g.color);rect(17,1,6,8,g.color)}else if(g.slot==='lamp'){rect(19,12,3,15,ink);rect(13,26,16,3,ink);rect(12,7,18,8,g.color);rect(15,4,12,4,g.color);rect(13,14,16,2,'#fff1bc')}else{rect(7,4,26,25,ink);rect(9,6,22,21,'#cba879');rect(9,15,22,3,ink);for(let a=11;a<30;a+=6)rect(a,8,4,7,['#8fa486','#c58c76','#9aacb8'][Math.floor(a/6)%3])}return c}
+function productArt(g){if(g.slot==='window')return windowProductArt(g);const c=document.createElement('canvas');c.width=40;c.height=32;const x=c.getContext('2d');const rect=(a,b,w,h,color)=>{x.fillStyle=color;x.fillRect(a,b,w,h)};const ink='#6c5944';if(g.slot==='floor'){drawShopFloor(x,g,40,32);return c}if(g.id==='christmasTree'){rect(18,24,5,6,ink);for(let i=0;i<4;i++)rect(18-i*3,6+i*5,5+i*6,6,'#527957');rect(19,2,3,5,'#efcc70');rect(13,17,3,3,'#c47459');rect(24,22,3,3,'#efcc70');rect(5,26,9,6,'#b95546');return c}if(g.id==='christmasLights'){rect(7,8,26,2,ink);for(let i=8;i<33;i+=6)rect(i,10,3,4,i%2?'#b95546':'#e5bd65');rect(14,17,14,12,'#527957');rect(18,20,6,6,'#eee2c8');rect(18,17,5,3,'#b95546');return c}if(g.theme){const p=furnitureThemes[g.theme];rect(5,8,30,20,p.wood);rect(7,10,26,15,p.light);if(g.slot==='window'){rect(13,9,14,16,'#add1cf');rect(19,9,2,16,p.trim);rect(13,16,14,2,p.trim);rect(6,7,6,20,p.cloth);rect(28,7,6,20,p.cloth)}else if(g.slot==='tv'){rect(9,3,22,16,ink);rect(11,5,18,12,'#839d98');rect(8,24,24,2,p.trim)}else if(g.slot==='bed'){rect(8,12,24,12,p.cloth);rect(12,14,16,8,p.trim)}else if(g.slot==='desk'){rect(8,27,3,4,ink);rect(29,27,3,4,ink);rect(10,4,12,5,p.trim);rect(25,2,5,7,p.cloth)}else{rect(7,17,26,2,ink);for(let a=10;a<30;a+=7){rect(a,11,5,5,p.cloth);rect(a,21,5,4,p.trim)}}return c}if(g.type==='wear'){if(g.id==='bow'){rect(8,11,10,9,g.color);rect(22,11,10,9,g.color);rect(17,13,6,5,'#eed3c4');rect(10,12,3,3,'#ecc4c2')}else if(g.id==='beret'){rect(8,13,25,9,g.color);rect(12,9,17,5,g.color);rect(22,6,3,5,ink);rect(8,21,25,3,ink);rect(13,12,11,2,'#d9ae7b')}else{rect(12,6,16,19,g.color);rect(8,9,24,8,g.color);rect(14,7,12,3,'#e5d6ad');rect(17,15,6,7,'#ddcfaa');rect(12,25,16,2,ink)}}else if(g.type==='food'){if(g.id==='fish'){rect(7,17,27,6,'#c0c5b1');rect(12,12,15,8,g.color);rect(27,10,5,11,g.color);rect(14,14,2,2,ink);rect(16,15,8,1,'#d7e2d4')}else{rect(10,22,23,3,'#a7b5b4');rect(13,12,17,11,g.color);rect(16,8,11,5,g.color);rect(15,12,13,3,'#b97e50');rect(20,5,4,4,'#c37569')}}else if(g.slot==='wall'){rect(8,5,24,23,g.color);for(let a=10;a<32;a+=6)rect(a,5,1,23,'#ffffff55');rect(8,26,24,3,ink)}else if(g.slot==='rug'){rect(5,8,30,19,g.color);rect(8,11,24,13,'#d4d6b3');rect(11,14,18,7,g.color);for(let a=6;a<35;a+=4){rect(a,5,1,3,ink);rect(a,27,1,3,ink)}}else if(g.slot==='plant'){rect(15,19,13,10,'#b8805e');rect(20,7,3,14,'#67835d');rect(12,9,8,5,g.color);rect(23,4,8,6,g.color);rect(17,1,6,8,g.color)}else if(g.slot==='lamp'){rect(19,12,3,15,ink);rect(13,26,16,3,ink);rect(12,7,18,8,g.color);rect(15,4,12,4,g.color);rect(13,14,16,2,'#fff1bc')}else{rect(7,4,26,25,ink);rect(9,6,22,21,'#cba879');rect(9,15,22,3,ink);for(let a=11;a<30;a+=6)rect(a,8,4,7,['#8fa486','#c58c76','#9aacb8'][Math.floor(a/6)%3])}return c}
 function switchTab(name){activeTab=name;for(const b of document.querySelectorAll('[data-tab]')){const on=b.dataset.tab===name;b.classList.toggle('selected',on);b.setAttribute('aria-selected',String(on))}for(const n of ['shop','album','closet','patterns','studio','bunny'])$(n+'Panel').hidden=n!==name;if(name==='patterns')paintEditor();if(name==='studio')renderStudio();if(name==='bunny'){renderBunnyWardrobe();renderFloorVisits()}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{shopFilter=b.dataset.shop;document.querySelectorAll('[data-shop]').forEach(el=>el.classList.toggle('selected',el===b));renderShop()});
@@ -430,6 +434,55 @@ for(const x of [61,144]){box(x,136,5,58,p[3]);box(x-8,132,22,25,p[2]);box(x-4,12
 for(let x=48;x<170;x+=14){box(x,205+(x%3)*3,2,9,p[3]);box(x-2,204+(x%3)*3,6,2,phase==='night'?'#9cae9b':'#ece4b9')}
 rc.restore();
 }
+// The shop and room share window geometry. Curtains remain a separate textile layer.
+function drawWindowDesign(ctx,theme,landscape,customCurtains=false){
+const p=furnitureThemes[theme]||{wood:'#b39a78',light:'#e0cbaa',cloth:'#e8c3aa',trim:'#f6eedb'};
+const fill=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)},frame=(x,y,w,h,c,e,n=2)=>{fill(x,y,w,h,e);fill(x+n,y+n,w-2*n,h-2*n,c)};
+const arch=(inner=false)=>{ctx.beginPath();for(const [x,y,w,h] of (inner?[[76,40,63,191],[60,48,95,183],[48,62,119,169]]:[[72,30,71,207],[56,38,103,199],[36,54,143,183]]))ctx.rect(x,y,w,h)};
+ctx.save();ctx.imageSmoothingEnabled=false;
+if(theme==='moon'){
+arch();ctx.fillStyle=p.wood;ctx.fill();ctx.save();ctx.beginPath();for(const [x,y,w,h]of [[74,33,67,201],[58,41,99,193],[39,56,137,178]])ctx.rect(x,y,w,h);ctx.clip();fill(36,30,143,207,p.trim);ctx.restore();
+arch(true);ctx.save();ctx.clip();landscape();ctx.restore();
+// Radial crown is drawn as discrete pixels, above the two tall panes.
+fill(105,40,5,191,p.wood);fill(106,41,2,189,p.trim);fill(48,87,119,4,p.wood);fill(48,88,119,2,p.trim);
+for(let i=0;i<8;i++){fill(74+i*4,49+i*4,4,3,p.light);fill(137-i*4,49+i*4,4,3,p.light)}
+fill(101,154,2,10,p.wood);fill(113,154,2,10,p.wood);
+}else{
+frame(36,30,143,207,p.light,p.wood,2);frame(40,34,135,199,p.trim,p.light,2);
+ctx.save();ctx.beginPath();ctx.rect(44,38,127,191);ctx.clip();landscape();ctx.restore();
+const bar=theme==='holly'?p.trim:theme==='honey'?p.wood:'#fff3db';
+const horizontal=theme==='holly'?[84,131,178]:theme==='honey'?[80]:[106,173];
+const vertical=theme==='holly'?[84,128]:[105];
+for(const x of vertical){fill(x,38,theme==='honey'?6:4,191,bar);if(theme==='honey')fill(x+1,38,2,191,p.light)}
+for(const y of horizontal){fill(44,y,127,theme==='honey'?6:4,bar);if(theme==='honey')fill(44,y+1,127,2,p.light)}
+if(theme==='honey'){frame(47,214,55,12,p.light,p.wood,1);frame(113,214,55,12,p.light,p.wood,1);fill(98,151,3,10,p.wood);fill(115,151,3,10,p.wood)}
+else {fill(101,148,2,9,p.wood);fill(113,148,2,9,p.wood)}
+}
+frame(33,232,149,7,p.light,p.wood,1);fill(35,233,145,2,p.trim);
+if(!customCurtains){
+for(const x of [29,159]){
+fill(x,31,24,197,p.wood);fill(x+2,32,20,194,p.cloth);
+for(let i=0;i<18;i+=6)fill(x+3+i,33,2,191,p.trim+'66');
+fill(x-1,151,26,4,p.trim);fill(x+4,157,2,67,p.light);
+if(theme==='holly'){for(let y=41;y<225;y+=18){fill(x+3,y,18,2,p.wood);fill(x+7,y-4,2,10,p.trim+'88')}fill(x,220,24,7,p.trim)}
+if(theme==='moon'){fill(x+2,223,20,3,p.trim);for(let i=3;i<23;i+=5)fill(x+i,226,1,3,p.trim)}
+}
+if(theme==='honey'){fill(27,27,161,11,p.cloth);for(let x=29;x<186;x+=8)fill(x,37,6,3,p.cloth);fill(28,28,159,2,p.trim)}
+}
+// Frame ornaments stay visible when a player hangs a self-knitted curtain.
+if(theme==='holly'){
+for(let x=52;x<165;x+=9){const y=39+Math.floor(Math.abs(108-x)/18);fill(x,y,9,4,'#557451');fill(x+2,y-2,5,3,'#789265');if(x%3===1)fill(x+4,y+2,2,3,'#e5be6e')}
+fill(96,38,9,7,'#b9554c');fill(111,38,9,7,'#b9554c');fill(104,40,8,5,p.trim);fill(102,45,3,9,'#b9554c');fill(111,45,3,9,'#b9554c');
+}else if(theme==='moon'){
+// A small crescent inside the window, clear of the custom-curtain footprint.
+fill(143,103,1,18,p.wood);fill(140,121,7,9,p.trim);fill(138,123,3,5,p.trim);fill(143,121,4,5,p.light);
+}
+fill(25,24,165,3,p.wood);fill(23,22,6,7,p.light);fill(187,22,6,7,p.light);
+ctx.restore();
+}
+function drawRoomWindow(){const theme=byGood[state.equipped.window?.id]?.theme;drawWindowDesign(rc,theme,()=>drawWindowLandscape(),!!state.equipped.curtainTextile);drawHomeCurtains()}
+function windowProductArt(g){const source=document.createElement('canvas');source.width=176;source.height=224;const ctx=source.getContext('2d');ctx.translate(-22,-20);drawWindowDesign(ctx,g.theme,()=>{ctx.fillStyle='#b4d4dc';ctx.fillRect(44,38,127,191);ctx.fillStyle='#a5bea1';ctx.fillRect(44,151,127,78);ctx.fillStyle='#f8e6ad';ctx.fillRect(138,51,13,13)});const c=document.createElement('canvas');c.width=80;c.height=64;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(source,18,4,44,56);return c}
+
 function drawInteractiveTV(t){
 const v=television();frameBox(205,128,82,46,'#37494d','#87938a',1);
 if(!v.on){box(208,131,75,39,'#415357');line(212,134,231,153,'#596b6b');return}
@@ -495,18 +548,7 @@ box(0,181,640,5,'#d5be86');}
 box(0,237,640,4,'#c6a574');box(0,237,640,1,'#ead5ad');
 drawRoomFloor();
 box(0,0,640,10,'#c7a77f');box(0,10,640,3,'#ead5b1');box(0,13,640,2,'#ddc7a7');for(const x of [0,631]){box(x,0,9,242,'#c7a77f');box(x+2,16,2,220,'#e3caa1')}
-// Full-height window, retaining the textile rails and unscaled pattern pixels.
-const win=furniturePalette('window');
-frameBox(36,30,143,207,'#8c795f',edge,2);frameBox(40,34,135,199,'#b4d4d5',cream,3);
-drawWindowLandscape();
-box(105,37,5,195,cream);box(43,106,129,4,cream);box(43,173,129,4,cream);
-box(101,148,2,9,wood);box(113,148,2,9,wood);
-frameBox(33,232,149,7,gold,wood,1);box(35,233,145,2,'#f3e5c7');
-if(!state.equipped.curtainTextile)for(const x of [29,159]){
-box(x,29,24,199,win.wood);box(x+3,31,18,195,win.cloth);
-for(let i=0;i<18;i+=6)box(x+4+i,32,2,192,win.trim+'77');
-box(x-1,151,26,4,gold);box(x+5,158,3,67,win.trim)}
-drawHomeCurtains();box(25,24,165,4,wood);box(23,22,6,8,gold);box(187,22,6,8,gold);
+drawRoomWindow();
 // Clock, framed handwork, and two warm sconces.
 frameBox(230,36,40,42,wood,edge,2);frameBox(235,41,30,30,cream,gold,2);line(250,55,250,46,wood,2);line(250,55,259,59,wood,2);box(239,74,23,3,gold);
 frameBox(307,37,77,72,wood,edge,2);frameBox(312,42,67,62,cream,gold,2);if(state.equipped.display?.source==='craft')rc.drawImage(cachedArt(state.equipped.display),318,45,55,55);else{box(321,51,49,39,'#afc1af');box(323,76,45,13,'#6b8f6b');box(340,65,13,22,'#cb9b62');box(336,62,21,5,'#8b6046');box(345,76,5,11,wood)}
