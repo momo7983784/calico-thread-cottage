@@ -96,6 +96,60 @@ const byGood=Object.fromEntries(goods.map(g=>[g.id,g]));
 const orderDefs=[{"id":"bear","title":"上山看烟花","recipe":"hat","theme":"bakery","coins":35,"body":"帽子戴上正好！烟花看完了也没冷。就是拍照时站得太近，照片里只有我的鼻子。","from":"山脚小熊 · 松果","place":"雪山","request":"我要上山看跨年烟花，上回冻得直打喷嚏。能帮我织顶新春帽子吗？","delay":30},{"id":"rabbit","title":"邮差加个班","recipe":"scarf","theme":"snow","coins":25,"body":"信送完了，围巾也没被风吹跑。我多买了一块月饼，给你留着！","from":"月亮邮局 · 兔米","place":"月桥","request":"今晚还有一袋信要送，桥上风特别大。想要条月夜围巾，骑车时挡挡风。","delay":35},{"id":"fox","title":"堆雪人缺手套","recipe":"mittens","theme":"garden","coins":30,"body":"雪人堆好了！胡萝卜被兔兔吃了一口，只好把缺的那边朝后放。手套很好用，谢谢！","from":"松树林 · 狐铃","place":"森林","request":"我和邻居约好堆雪人，刚揉了两个雪球，爪子就冻僵了。帮我织双冬青手套吧。","delay":40},{"id":"otter","title":"去灯塔值班","recipe":"crew","theme":"snow","coins":45,"body":"到灯塔啦，衣服很暖和。我本来想拍海鸥，结果它抢了我的午饭。照片下次补。","from":"蓝湾码头 · 水獭阿潮","place":"海边","request":"明天坐船去灯塔，船上没有暖气。我想穿件月夜圆领毛衣。","delay":45},{"id":"hedgehog","title":"栗子店开张","recipe":"cardigan","theme":"bakery","coins":50,"body":"第一天卖掉七袋栗子！开衫口袋装零钱很方便。收摊才发现，自己一颗都没吃上。","from":"栗子街 · 刺猬栗栗","place":"小镇","request":"栗子店明天开门，天没亮就得出摊。帮我织件新春开衫吧，热了好脱。","delay":50},{"id":"deer","title":"向导也怕冷","recipe":"cable","theme":"garden","coins":50,"body":"顺利到湖边了。小鸭一路问了二十次“还有多远”，我现在需要坐一会儿。毛衣没白带！","from":"苔藓森林 · 小鹿森森","place":"森林","request":"明早要带小鸭走森林小路。雾大又冷，想要件厚实的冬青麻花毛衣。","delay":45},{"id":"penguin","title":"出门看极光","recipe":"hoodie","theme":"snow","coins":55,"body":"等了好久才看到极光，幸好有帽子。同行的朋友睡着了，我拍了照片给他看。","from":"北方车站 · 企鹅团团","place":"雪山","request":"车票买好了！晚上等极光要站很久，帮我织件月夜连帽毛衣吧。","delay":60},{"id":"squirrel","title":"野餐穿什么","recipe":"vest","theme":"sunset","coins":35,"body":"野餐很顺利，背心也没弄脏。剩下的橡果藏在哪儿了？等我想起来再告诉你。","from":"枫叶山丘 · 松鼠小果","place":"森林","request":"周末去野餐，我要搬一大篮吃的。想穿南瓜色背心，胳膊活动方便。","delay":30},{"id":"seal","title":"露天电影有点冷","recipe":"scarf","theme":"garden","coins":30,"body":"朋友全程裹着围巾，电影没看完就睡了。我叫醒他时，他问能不能再坐五分钟。","from":"贝壳沙滩 · 海豹泡泡","place":"海边","request":"沙滩上要放电影，朋友坚持坐第一排。那里最冷，帮我织条冬青围巾给他吧。","delay":40},{"id":"raccoon","title":"夜市手套","recipe":"mittens","theme":"bakery","coins":30,"body":"收摊后戴上特别暖和。今天少算了一枚零钱，找了半天，原来压在账本下面。","from":"灯笼夜市 · 浣熊阿团","place":"小镇","request":"夜市收摊后还要搬箱子，爪子都冻红了。想要双新春手套，干完活戴。","delay":35},{"id":"owl","title":"书店的新背心","recipe":"vest","theme":"snow","coins":40,"body":"今天整理完两个书架，一滴墨水都没洒。至于第三个书架，明天再说。","from":"旧书街 · 猫头鹰墨墨","place":"小镇","request":"旧毛衣的袖子老碰到墨水瓶。我想换件月夜背心，整理书架方便些。","delay":45},{"id":"panda","title":"茶会前的准备","recipe":"cardigan","theme":"garden","coins":50,"body":"茶会结束了，点心也吃光了。大家都问开衫哪儿买的，我说是你帮忙织的。","from":"竹林茶舍 · 熊猫圆圆","place":"森林","request":"朋友们要来喝茶，我得在门口接人。帮我织件冬青开衫吧，进屋就能脱。","delay":50},{"id":"dog","title":"第一次自己坐火车","recipe":"crew","theme":"bakery","coins":45,"body":"没坐错车！毛衣穿着刚好。倒是行李箱太重，上车时麻烦列车员抬了一下。","from":"南风列车 · 小狗豆包","place":"列车","request":"第一次自己坐长途火车，有点紧张。车上听说挺冷，想带件新春圆领毛衣。","delay":50},{"id":"mouse","title":"舞会的南瓜装","recipe":"hoodie","theme":"sunset","coins":55,"body":"我躲在门后吓人，结果先打了个喷嚏。计划失败，毛衣倒是被夸了好几次。","from":"南瓜广场 · 小鼠米粒","place":"小镇","request":"晚上有万圣节舞会，想穿南瓜连帽毛衣。帽子一拉，我就是南瓜怪！","delay":45},{"id":"alpaca","title":"剪毛后有点冷","recipe":"cable","theme":"bakery","coins":50,"body":"穿上不冷了！隔壁羊问我毛怎么长得这么快，我让它仔细看看袖口。","from":"云朵牧场 · 羊驼绵绵","place":"雪山","request":"刚剪完毛，山坡上又起风了。帮我织件新春麻花毛衣吧，厚一点。","delay":60},{"id":"cat","title":"给老板送顶帽子","recipe":"hat","theme":"sunset","coins":30,"body":"老板很喜欢，今天买菜就戴上了。他多煎了一条鱼给我，我觉得这个礼物送得很值。","from":"屋顶旅馆 · 花猫阿瓦","place":"小镇","request":"旅馆老板每天早起买菜，耳朵冻得红红的。我想送他一顶南瓜色帽子。","delay":30},{"id":"duck","title":"等雨停再走","recipe":"cardigan","theme":"snow","coins":50,"body":"终于晴了，开衫也收到了。我绕开了大水坑，但没绕开小水坑。还好衣服没湿。","from":"湖畔小站 · 小鸭点点","place":"月桥","request":"雨把行程耽误了，换洗的衣服也没干。想要件月夜开衫，等雨停穿着出发。","delay":40},{"id":"bear_return","title":"回程还差件毛衣","recipe":"cable","theme":"snow","coins":60,"body":"帽子和毛衣都穿上了，候车时一点不冷。包已经塞满，给你的饼干只好抱在手里。","from":"归途雪站 · 小熊松果","place":"列车","request":"上次那顶帽子一直戴着呢！回程车站挺冷，能再帮我织件月夜麻花毛衣吗？","delay":60,"requires":"bear"}];
 orderDefs.unshift(...[{"id":"night_fox1","title":"第一章 · 第一次值夜班","recipe":"scarf","theme":"lantern","coins":35,"place":"森林","request":"今晚第一次值夜班，要带小刺猬走到桥头。我有点怕黑，也怕冷，想要条灯火围巾。","body":"把小刺猬送到桥头了！路上听见响动，我俩吓了一跳，结果是一只翻垃圾桶的浣熊。","delay":60,"series":"night","choices":["先认一遍路","约水獭在桥头等"],"answers":["我下午就去走一遍，顺便看看哪里有路灯。","问过啦，阿汀说他会等我们，让我别走错桥。"],"from":"山口驿站 · 小狐灯灯"},{"id":"night_otter1","title":"第二章 · 桥灯坏了","recipe":"mittens","theme":"mist","coins":45,"place":"月桥","request":"灯灯今晚要过桥，偏偏桥灯坏了。我修好后还得等他们，帮我织双雨雾手套吧。","body":"灯修好了，灯灯也带着小刺猬到了。等人的时候戴着手套，手总算没冻僵。","delay":60,"series":"night","choices":["带点热茶","先检查灯泡"],"answers":["茶装好了，还多带了两个杯子。","果然是灯泡松了，我带个备用的过去。"],"from":"雨桥渡口 · 水獭阿汀","requires":"night_fox1"},{"id":"night_owl1","title":"第三章 · 地图得重画","recipe":"vest","theme":"dawn","coins":55,"place":"小镇","request":"旧地图上有条路已经封了，我得跟大家重新走一遍。想穿晨光背心，走路不碍事。","body":"地图改好了，封路和厕所都标了。小刺猬提醒我：从树顶飞过去不算一条能走的路。","delay":60,"series":"night","choices":["把休息点标上","问问走路的邻居"],"answers":["加上了！还有一张长椅，坐三只小动物没问题。","小刺猬帮了大忙，他知道哪儿有不用爬台阶的小路。"],"from":"旧地图室 · 小鸮纸纸","requires":"night_otter1"},{"id":"night_fox2","title":"第四章 · 围巾借出去了","recipe":"polo","theme":"lantern","coins":60,"place":"森林","request":"小刺猬还想借围巾用一天，我答应了。今晚换件灯火翻领衫去接他，帮我织一件吧。","body":"这次小刺猬自己找到路口了。他把围巾还给我，还带了一袋饼干。袋子比他脸都大。","delay":60,"series":"night","choices":["带点吃的去等","提醒他看新地图"],"answers":["我带了面包。他要是晚到，我尽量不全吃完。","提醒过了。他说这次一定先看地图，再凭感觉走。"],"from":"山口驿站 · 小狐灯灯","requires":"night_owl1"},{"id":"night_otter2","title":"第五章 · 一起挂灯","recipe":"halfzip","theme":"mist","coins":70,"place":"月桥","request":"大家准备在桥上办个小灯会，我负责挂灯。忙起来容易热，想要件雨雾半拉链毛衣。","body":"灯都挂好了！有一串挂反了，不过大家说也能看。忙完拉上领口，站着聊天正合适。","delay":60,"series":"night","choices":["桥头也挂一盏","先把电线整理好"],"answers":["好，晚到的人一眼就能看到入口。","整理好了，大家走路不会踩到。兔兔也够不着。"],"from":"雨桥渡口 · 水獭阿汀","requires":"night_fox2"},{"id":"night_owl2","title":"最后一章 · 地图送到家","recipe":"cardigan","theme":"dawn","coins":80,"place":"小镇","request":"地图要装订了，我还得挨家送一份。帮我织件晨光开衫吧，口袋装便条和铅笔。","body":"地图送到你家了，猫猫和兔兔也画进去了。兔兔要求画像不能带便便，我同意了。","delay":60,"series":"night","choices":["留几页空白","加上猫猫和兔兔"],"answers":["留了两页，以后改路线就不用整本重印。","画好了。兔兔让我把耳朵画长点，我说已经够长了。"],"from":"旧地图室 · 小鸮纸纸","requires":"night_otter2"}]);
 orderDefs.unshift(...[{"id": "classic_camellia1", "title": "山茶花来信 · 演出前的围巾", "recipe": "scarf", "theme": "garden", "coins": 35, "place": "小镇", "request": "我是小剧场的兔子演员小茶。今晚演出后要在门口送客，风有点大，想请你织条围巾。我会别上一朵白山茶，谢幕时你就能认出我啦。", "body": "围巾收到了！谢幕时花差点掉下来，幸好围巾接住了。散场后大家一起吃了热汤面，我给你留了一张节目单。", "choices": ["山茶花别牢一点", "演完记得吃晚饭"], "answers": ["这次用两枚别针，兔兔试着拽也没掉。", "好！我把面馆的位置写在节目单背面了。"], "series": "classics", "from": "山茶小剧场 · 兔子小茶", "delay": 35, "inspiration": "灵感：小仲马《茶花女》（1848）。本篇为原创动物故事，非原著复述。"}, {"id": "classic_camellia2", "title": "山茶花来信 · 没送出的礼物", "recipe": "bag", "theme": "bakery", "coins": 20, "place": "列车", "requires": "classic_camellia1", "request": "小茶要跟剧团出门了。我想送她一本小相册，却总觉得装得太随便。能织个小包吗？这次我打算亲手送，不再托别人带话。", "body": "赶上了！小茶说包刚好装下相册。原来她一直以为我不来看演出了，我们在站台上把话说开了。她还顺走了我的饼干。", "choices": ["把想说的话写下来", "直接去车站找她"], "answers": ["写了三行，没有用那些我自己也看不懂的词。", "去啦，早到了半小时，饼干倒是先吃完了。"], "series": "classics", "from": "车站书摊 · 松鼠阿栗", "delay": 45, "inspiration": "灵感：小仲马《茶花女》（1848）。本篇为原创动物故事，非原著复述。"}, {"id": "classic_camellia3", "title": "山茶花来信 · 回来一起喝茶", "recipe": "cardigan", "theme": "dawn", "coins": 65, "place": "小镇", "requires": "classic_camellia2", "request": "巡演结束，下周就回来！想请你织件开衫，坐在窗边拆信时穿。我们约好了周末喝茶，你和猫猫也来，兔兔的椅子我会留着。", "body": "大家都来了。开衫很合身，相册也添了新照片。兔兔把山茶花闻了一遍，最后还是去找饼干了。下回不用等演出，路过就进来坐坐。", "choices": ["带一盒点心", "带上还没织完的毛线"], "answers": ["那我多烧一壶水，点心盘已经洗好。", "当然，大家一起坐着做自己的事也很好。"], "series": "classics", "from": "山茶小剧场 · 兔子小茶", "delay": 55, "inspiration": "灵感：小仲马《茶花女》（1848）。本篇为原创动物故事，非原著复述。"}]);
+// A small original story: the actual gifted bag survives into later visits.
+function bunnyPocketStory(s=state){
+ const b=s.bunny,r=b.pocketStory;
+ if(!r||![0,1,2,3].includes(r.stage))b.pocketStory={stage:0,bag:null,givenVisit:0};
+ const story=b.pocketStory;
+ if(story.stage>=2&&(!bunnyWearable(story.bag)||story.bag.r!=='bag')){story.stage=1;story.bag=null}
+ if(!Number.isInteger(story.givenVisit)||story.givenVisit<0)story.givenVisit=b.visits;
+ return story;
+}
+function rememberBunnyBag(g){
+ const r=bunnyPocketStory();if(r.stage!==1||g.r!=='bag')return;
+ r.stage=2;r.bag=bunnyClothesCopy(g);r.givenVisit=state.bunny.visits;
+ save();renderBunnyPocket();say('兔兔把松果装进小包：这回应该不会掉了！');
+}
+function continueBunnyPocket(){
+ const r=bunnyPocketStory(),b=state.bunny;
+ if(r.stage!==2||b.visits<=r.givenVisit||b.outfits.bag?.id!==r.bag.id)return;
+ r.stage=3;save();renderBunnyPocket();
+ say('兔兔从你织的小包里拿出松果：这次没丢，给你一颗。');
+}
+function drawPocketAcorn(ctx,x,y){
+ ctx.fillStyle='#b78860';ctx.fillRect(x+2,y+4,8,7);ctx.fillRect(x+4,y+11,4,2);
+ ctx.fillStyle='#795b48';ctx.fillRect(x,y+3,12,3);ctx.fillRect(x+3,y+1,6,2);ctx.fillRect(x+6,y-2,2,3);
+ ctx.fillStyle='#dfb787';ctx.fillRect(x+3,y+6,2,3);
+}
+function renderBunnyPocket(){
+ const host=document.querySelector('.mail-area');if(!host)return;
+ let panel=$('bunnyPocketStory');if(!panel){panel=document.createElement('section');panel.id='bunnyPocketStory';panel.className='room-arrangement';host.prepend(panel)}
+ const r=bunnyPocketStory();panel.replaceChildren();
+ const title=document.createElement('h3');title.textContent='兔兔的兜兜 · '+['一颗也装不住','想要一个小包','等它带着小包回来','这次没丢'][r.stage];
+ const text=document.createElement('p');text.className='section-note';text.textContent=[
+ '兔兔把三颗松果塞进围巾，一低头，全滚出来了。「怎么又少了一颗？」它想找你织个小包。',
+ '「有口袋就行，颜色你来挑！」送一只已经织好的小包，或花 45 秒织一只新的。自绘纹样也可以。',
+ '兔兔已经把松果装好了。下次来访时，让它背着这只小包，它还有话想跟你说。',
+ '兔兔把松果放在桌边：「这次没丢。给你一颗。」你送的小包，它还留着。'
+ ][r.stage];panel.append(title,text);
+ if(r.stage===0){const start=document.createElement('button');start.textContent='接下这个小委托';start.onclick=()=>{bunnyPocketStory().stage=1;save();renderBunnyPocket()};panel.append(start)}
+ if(r.stage===1){
+ const bags=collectionEntries().filter(g=>g.r==='bag'&&g.count>0);
+ const select=document.createElement('select');select.id='pocketBagChoice';select.setAttribute('aria-label','选择送兔兔的小包');
+ for(const g of bags)select.add(new Option(itemTitle(g)+' · '+g.rank,g.id));
+ const send=document.createElement('button');send.textContent='把这只小包送给兔兔';send.disabled=!bags.length;
+ send.onclick=()=>{const g=collectionEntries().find(g=>g.id===select.value&&g.r==='bag'&&g.count>0);if(g)giveBunny(g)};
+ if(bags.length)panel.append(select);panel.append(send);
+ const hint=document.createElement('p');hint.className='quiet-note';hint.textContent='编织区选择「小包」即可制作；赠送后自己的收藏仍保留，不需要指定主题或品质。';panel.append(hint);
+ }
+ if(r.stage>=2){
+ const art=document.createElement('canvas');drawItem(art,r.bag);art.setAttribute('aria-label','送给兔兔的小包');art.style.cssText='width:72px;height:72px;image-rendering:pixelated';
+ const label=document.createElement('p');label.className='quiet-note';label.textContent='兔兔记住的礼物：'+itemTitle(r.bag);panel.append(art,label);
+ if(r.stage===2){const closet=document.createElement('button');closet.textContent='去兔兔衣橱搭配';closet.onclick=()=>switchTab('bunny');panel.append(closet)}
+ if(r.stage===3){const keepsake=document.createElement('canvas');keepsake.width=48;keepsake.height=48;keepsake.style.cssText='width:72px;height:72px;image-rendering:pixelated';keepsake.setAttribute('role','img');keepsake.setAttribute('aria-label','兔兔送的松果纪念');const ctx=keepsake.getContext('2d');ctx.fillStyle='#f4ead8';ctx.fillRect(0,0,48,48);ctx.scale(2,2);drawPocketAcorn(ctx,6,6);const note=document.createElement('p');note.className='quiet-note';note.textContent='来访纪念 · 一颗没弄丢的松果（已保存）';panel.append(keepsake,note)}
+ }
+}
+
 function fresh(){const s={paceVersion:2,...freshExtras(),mail:{sent:{},page:0,filter:'new'},play:freshPlay(),version:VERSION,food:65,mood:70,sleeping:false,coins:30,seconds:0,recipe:'scarf',theme:'garden',patternId:'',patternLayout:'original',work:false,running:false,lastTick:Date.now(),progress:{},owned:{},custom:{},gifts:[],inventory:{},equipped:{head:null,body:null,wall:null,rug:null,plant:null,lamp:null,shelf:null,display:null},orders:{},patterns:[],made:0};normalizeHome(s);return s}
 const clone=x=>JSON.parse(JSON.stringify(x));
 function validNumber(n,min=0,max=1e9){return typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max}
@@ -105,8 +159,8 @@ function load(){try{const raw=localStorage.getItem(STORE);if(raw)return validate
 function freshPlay(){return{completed:0,tasks:[],focus:{running:false,duration:1500,remaining:1500,lastTick:Date.now(),result:''}}}
 function normalizePlay(s){if(!s.play){s.play=freshPlay();return}const p=s.play,f=p.focus;if(f)f.running=false;if(f&&!f.phase)f.phase='work';if(f&&!['work','break'].includes(f.phase))throw Error('专注阶段不正确');if(!Number.isInteger(p.completed)||!validNumber(p.completed,0,1000000)||!Array.isArray(p.tasks)||p.tasks.length>30||!f||typeof f.running!=='boolean'||![60,900,1500,2700].includes(f.duration)||!validNumber(f.remaining,0,Math.max(300,f.duration))||!validNumber(f.lastTick,0,Date.now()+86400000)||typeof f.result!=='string'||f.result.length>200)throw Error('专注存档格式不正确');for(const t of p.tasks)if(typeof t.id!=='string'||typeof t.text!=='string'||t.text.length>80||typeof t.done!=='boolean')throw Error('清单格式不正确');if(f.result.includes('种子')||f.result.includes('植物')||f.result.includes('花园'))f.result='';}
 function freshExtras(){return{petName:'小花',bunny:{active:false,leaveAt:0,nextAt:Date.now()+180000,mess:[],chewed:false,visits:0,gifted:false,giftDue:0,wardrobe:[],outfits:{head:null,body:null,neck:null,bag:null}}}}
-function normalizeExtras(s){if(!s.petName)s.petName='小花';if(typeof s.petName!=='string'||[...s.petName].length>12)throw Error('宠物名字不正确');if(!s.bunny)s.bunny=freshExtras().bunny;const b=s.bunny;if(typeof b.active!=='boolean'||typeof b.chewed!=='boolean'||!Array.isArray(b.mess)||b.mess.length>5||!validNumber(b.nextAt,0,Number.MAX_SAFE_INTEGER)||!validNumber(b.leaveAt,0,Number.MAX_SAFE_INTEGER)||!Number.isInteger(b.visits)||b.visits<0)throw Error('兔子来访存档不正确');for(const m of b.mess)if(!validNumber(m.x,30,610)||!validNumber(m.y,280,350))throw Error('兔子残局位置不正确');if(!validNumber(b.giftDue,0,Number.MAX_SAFE_INTEGER))b.giftDue=0;if(!validNumber(b.repairAt,0,Date.now()+60000))b.repairAt=0;if(typeof b.damagedId!=='string')b.damagedId=null;if(b.outfit&&(!recipes[b.outfit.r]||!themes[b.outfit.c]||!ranks[b.outfit.rank]||(b.outfit.pattern&&!validPattern(b.outfit.pattern))))b.outfit=null;normalizeBunnyWardrobe(b)}
-function visitBunny(now=Date.now()){const b=state.bunny;if(b.active)return;if(b.mess.length||b.chewed){toast('先把上次留下的残局收拾好，兔兔下次再来。');return}b.active=true;b.visits++;b.leaveAt=now+45000;b.nextAt=now+240000+Math.random()*180000;b.mess=[{x:160,y:316},{x:449,y:330},{x:245,y:342}];b.chewed=true;b.damagedId=state.equipped.display?.id||(state.equipped.body?.source==='craft'?state.equipped.body.id:null);b.repairAt=0;b.gifted=false;const roll=new Uint32Array(1);crypto.getRandomValues(roll);b.giftDue=roll[0]/4294967296<.3?now+30000:0;b.pendingScarf=b.giftDue?randomBunnyScarf().key:null;save();say('咦，垂耳兔又溜进来了……我的围巾呀！');renderBunny()}
+function normalizeExtras(s){if(!s.petName)s.petName='小花';if(typeof s.petName!=='string'||[...s.petName].length>12)throw Error('宠物名字不正确');if(!s.bunny)s.bunny=freshExtras().bunny;const b=s.bunny;if(typeof b.active!=='boolean'||typeof b.chewed!=='boolean'||!Array.isArray(b.mess)||b.mess.length>5||!validNumber(b.nextAt,0,Number.MAX_SAFE_INTEGER)||!validNumber(b.leaveAt,0,Number.MAX_SAFE_INTEGER)||!Number.isInteger(b.visits)||b.visits<0)throw Error('兔子来访存档不正确');for(const m of b.mess)if(!validNumber(m.x,30,610)||!validNumber(m.y,280,350))throw Error('兔子残局位置不正确');if(!validNumber(b.giftDue,0,Number.MAX_SAFE_INTEGER))b.giftDue=0;if(!validNumber(b.repairAt,0,Date.now()+60000))b.repairAt=0;if(typeof b.damagedId!=='string')b.damagedId=null;if(b.outfit&&(!recipes[b.outfit.r]||!themes[b.outfit.c]||!ranks[b.outfit.rank]||(b.outfit.pattern&&!validPattern(b.outfit.pattern))))b.outfit=null;normalizeBunnyWardrobe(b);bunnyPocketStory(s)}
+function visitBunny(now=Date.now()){const b=state.bunny;if(b.active)return;if(b.mess.length||b.chewed){toast('先把上次留下的残局收拾好，兔兔下次再来。');return}b.active=true;b.visits++;b.leaveAt=now+45000;b.nextAt=now+240000+Math.random()*180000;b.mess=[{x:160,y:316},{x:449,y:330},{x:245,y:342}];b.chewed=true;b.damagedId=state.equipped.display?.id||(state.equipped.body?.source==='craft'?state.equipped.body.id:null);b.repairAt=0;b.gifted=false;const roll=new Uint32Array(1);crypto.getRandomValues(roll);b.giftDue=roll[0]/4294967296<.3?now+30000:0;b.pendingScarf=b.giftDue?randomBunnyScarf().key:null;save();say('咦，垂耳兔又溜进来了……我的围巾呀！');renderBunny();continueBunnyPocket()}
 function settleBunny(now=Date.now()){const b=state.bunny;let changed=false;if(b.repairAt&&now>=b.repairAt){b.chewed=false;b.repairAt=0;b.damagedId=null;changed=true;if(!document.hidden)say('补好了！这几针是兔兔专属的纪念。')}if(b.active&&b.giftDue&&!b.gifted&&now>=b.giftDue){const v=bunnyScarves.find(v=>v.key===b.pendingScarf)||randomBunnyScarf(),g=bunnyGift(v,now);state.owned[g.id]=(state.owned[g.id]||0)+1;b.pendingScarf=null;state.gifts.push(g);b.gifted=true;b.giftDue=0;changed=true;if(!document.hidden)say('兔兔留下了一条腊肠狗围巾……这算是赔礼吗？')}if(b.active&&now>=b.leaveAt){b.active=false;changed=true}if(!b.active&&!document.hidden&&now>=b.nextAt&&!b.mess.length&&!b.chewed){visitBunny(now);return}if(changed){save();renderBunny();renderAlbum()}}
 function bunnyWearable(g){return g&&typeof g.id==='string'&&g.id.length<=180&&recipes[g.r]&&!homeRecipe(g.r)&&!['socks','mittens'].includes(g.r)&&themes[g.c]&&ranks[g.rank]&&(!g.pattern||validPattern(g.pattern))}
 function bunnyClothesCopy(g){return {id:g.id,r:g.r,c:g.c,rank:g.rank,pattern:g.pattern?clone(g.pattern):null,finishStyle:g.finishStyle||'',variant:g.variant||null}}
@@ -120,7 +174,7 @@ function clearBunnyClothes(){state.bunny.outfits={head:null,body:null,neck:null,
 function renderBunnyPreview(){const canvas=$('bunnyPreview');if(!canvas)return;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.fillStyle='#f4ead8';ctx.fillRect(0,0,260,280);ctx.fillStyle='#e7d8bf';ctx.fillRect(18,16,224,248);ctx.fillStyle='#f9f3e8';ctx.fillRect(23,21,214,238);ctx.fillStyle='#d8c5a8';ctx.fillRect(45,225,170,8);const previous=rc;try{rc=ctx;ctx.save();ctx.translate(130,226);ctx.scale(3,3);drawBunnyModel(1000,state.bunny,true);ctx.restore()}finally{rc=previous}}
 function renderBunnyWardrobe(){const grid=$('bunnyWardrobeGrid');if(!grid)return;const b=state.bunny;grid.replaceChildren();const worn=Object.values(b.outfits||{}).filter(Boolean);$('bunnyWardrobeCurrent').textContent=worn.length?'当前搭配：'+worn.map(g=>itemTitle(g)).join(' ＋ '):'当前穿搭：兔兔自己的白毛毛';$('bunnyWardrobeEmpty').hidden=b.wardrobe.length>0;$('bunnyUndress').disabled=!worn.length;for(const [slot,label]of Object.entries({head:'帽子',body:'衣服',neck:'围巾',bag:'包包'})){const select=$('bunnySlot_'+slot);select.replaceChildren(new Option('不穿戴'+label,''),...b.wardrobe.filter(g=>bunnySlot(g)===slot).map(g=>new Option(itemTitle(g)+' · '+g.rank,g.id)));select.value=b.outfits[slot]?.id||'';select.onchange=()=>{if(select.value)changeBunnyClothes(select.value);else{b.outfits[slot]=null;syncBunnyOutfit(b);save();render();renderAlbum();renderBunnyWardrobe()}}}for(const g of b.wardrobe){const card=document.createElement('article');card.className='card';const art=document.createElement('canvas');drawItem(art,g);const name=document.createElement('strong');name.textContent=itemTitle(g);const note=document.createElement('small');note.textContent=g.rank+' · 已送给兔兔';const button=document.createElement('button');button.textContent=bunnyIsWearing(g.id)?'脱下这一件':'给兔兔穿上';button.onclick=()=>changeBunnyClothes(g.id);if(b.chewed&&b.damagedId===g.id){note.textContent+=' · 等待修补';button.disabled=true}card.append(art,name,note,button);grid.append(card)}renderBunnyPreview()}
 
-function giveBunny(g){if(!bunnyWearable(g)||!(g.count>0))return;if(state.bunny.chewed&&state.bunny.damagedId===g.id){toast('先修补好这件作品，再送兔兔穿。');return}normalizeBunnyWardrobe(state.bunny);const outfit=bunnyClothesCopy(g);if(!state.bunny.wardrobe.some(x=>x.id===g.id))state.bunny.wardrobe.push(outfit);state.bunny.outfits[bunnySlot(g)]=bunnyClothesCopy(g);syncBunnyOutfit(state.bunny);save();render();renderAlbum();renderBunnyWardrobe();say(state.bunny.active?'兔兔换好了！之前的衣服都收在兔兔衣橱里。':'礼物已经放进兔兔衣橱，下次来就穿这件。')}
+function giveBunny(g){if(!bunnyWearable(g)||!(g.count>0))return;if(state.bunny.chewed&&state.bunny.damagedId===g.id){toast('先修补好这件作品，再送兔兔穿。');return}normalizeBunnyWardrobe(state.bunny);const outfit=bunnyClothesCopy(g);if(!state.bunny.wardrobe.some(x=>x.id===g.id))state.bunny.wardrobe.push(outfit);state.bunny.outfits[bunnySlot(g)]=bunnyClothesCopy(g);syncBunnyOutfit(state.bunny);save();render();renderAlbum();renderBunnyWardrobe();say(state.bunny.active?'兔兔换好了！之前的衣服都收在兔兔衣橱里。':'礼物已经放进兔兔衣橱，下次来就穿这件。');rememberBunnyBag(g)}
 $('removeBunnyOutfit').onclick=clearBunnyClothes;$('bunnyUndress').onclick=clearBunnyClothes;$('openBunnyWardrobe').onclick=()=>{switchTab('bunny');$('bunnyWardrobeSection').scrollIntoView({block:'start',behavior:reduceMotion.matches?'auto':'smooth'})};
 function drawBunnyOutfit(g){drawBunnyOutfitBase(g);if(g){atelierWorn(g,true);finishWorn(g,true)}if(!g||g.rank==='R')return;if(g.r==='hat'){return}else if(g.r==='bag'){qualityTrim(rc,g,8,3,12,true);qualityBadge(rc,g,16,-5,true)}else if(g.r==='scarf'||g.r==='sausage'){qualityTrim(rc,g,6,-2,8,true);qualityBadge(rc,g,-10,-14,true)}else{qualityTrim(rc,g,-11,-3,22,true);qualityBadge(rc,g,7,-13,true)}wornSparkles(g,true)}
 function drawBunnyOutfitBase(g){if(!g)return;const color=fabricPalette(g).base,accent=fabricPalette(g).accent;if(g.r==='hat'){drawKnittedHat(g,true);return}if(g.r==='bag'){line(-10,-14,13,-3,accent,2);wornPatch(g,8,-6,12,11,3,6);wornMotif(g,10,-4,1);return}if(g.r==='scarf'||g.r==='sausage'){wornPatch(g,-12,-14,24,3,2,0);wornPatch(g,6,-11,8,10,6,4);wornMotif(g,6,-10,1);return}wornPatch(g,-12,-14,24,12,6,9);box(-12,-2,24,2,accent);if(['cardigan','halfzip','polo','sailor'].includes(g.r)){box(0,-12,2,10,accent);wornMotif(g,-10,-11,1)}else wornMotif(g,-4,-11,1)}
@@ -202,7 +256,7 @@ const x=col*tile,y=row*tile;ctx.fillStyle=(row+col)%2?b:a;ctx.fillRect(x+1,y+1,t
 if(g.floorPattern==='weave'){ctx.fillStyle=seam;for(let j=tile/4;j<tile;j+=tile/4)ctx.fillRect(x+((row+col)%2?j:0),y+((row+col)%2?0:j),(row+col)%2?1:tile,(row+col)%2?tile:1)}
 if(g.floorPattern==='flower'){ctx.fillStyle=a;ctx.fillRect(x+1,y+1,tile-1,tile-1);const u=Math.max(1,tile/8);ctx.fillStyle=b;ctx.fillRect(x+tile/2-u,y+tile/2-2*u,2*u,4*u);ctx.fillRect(x+tile/2-2*u,y+tile/2-u,4*u,2*u);ctx.fillStyle=seam;ctx.fillRect(x+tile/2,y+tile/2,u,u)}
 }ctx.restore()}
-function productArt(g){if(g.slot==='window')return windowProductArt(g);const c=document.createElement('canvas');c.width=40;c.height=32;const x=c.getContext('2d');const rect=(a,b,w,h,color)=>{x.fillStyle=color;x.fillRect(a,b,w,h)};const ink='#6c5944';if(g.slot==='floor'){drawShopFloor(x,g,40,32);return c}if(g.id==='christmasTree'){rect(18,24,5,6,ink);for(let i=0;i<4;i++)rect(18-i*3,6+i*5,5+i*6,6,'#527957');rect(19,2,3,5,'#efcc70');rect(13,17,3,3,'#c47459');rect(24,22,3,3,'#efcc70');rect(5,26,9,6,'#b95546');return c}if(g.id==='christmasLights'){rect(7,8,26,2,ink);for(let i=8;i<33;i+=6)rect(i,10,3,4,i%2?'#b95546':'#e5bd65');rect(14,17,14,12,'#527957');rect(18,20,6,6,'#eee2c8');rect(18,17,5,3,'#b95546');return c}if(g.theme){const p=furnitureThemes[g.theme];rect(5,8,30,20,p.wood);rect(7,10,26,15,p.light);if(g.slot==='window'){rect(13,9,14,16,'#add1cf');rect(19,9,2,16,p.trim);rect(13,16,14,2,p.trim);rect(6,7,6,20,p.cloth);rect(28,7,6,20,p.cloth)}else if(g.slot==='tv'){rect(9,3,22,16,ink);rect(11,5,18,12,'#839d98');rect(8,24,24,2,p.trim)}else if(g.slot==='bed'){rect(8,12,24,12,p.cloth);rect(12,14,16,8,p.trim)}else if(g.slot==='desk'){rect(8,27,3,4,ink);rect(29,27,3,4,ink);rect(10,4,12,5,p.trim);rect(25,2,5,7,p.cloth)}else{rect(7,17,26,2,ink);for(let a=10;a<30;a+=7){rect(a,11,5,5,p.cloth);rect(a,21,5,4,p.trim)}}return c}if(g.type==='wear'){if(g.id==='bow'){rect(8,11,10,9,g.color);rect(22,11,10,9,g.color);rect(17,13,6,5,'#eed3c4');rect(10,12,3,3,'#ecc4c2')}else if(g.id==='beret'){rect(8,13,25,9,g.color);rect(12,9,17,5,g.color);rect(22,6,3,5,ink);rect(8,21,25,3,ink);rect(13,12,11,2,'#d9ae7b')}else{rect(12,6,16,19,g.color);rect(8,9,24,8,g.color);rect(14,7,12,3,'#e5d6ad');rect(17,15,6,7,'#ddcfaa');rect(12,25,16,2,ink)}}else if(g.type==='food'){if(g.id==='fish'){rect(7,17,27,6,'#c0c5b1');rect(12,12,15,8,g.color);rect(27,10,5,11,g.color);rect(14,14,2,2,ink);rect(16,15,8,1,'#d7e2d4')}else{rect(10,22,23,3,'#a7b5b4');rect(13,12,17,11,g.color);rect(16,8,11,5,g.color);rect(15,12,13,3,'#b97e50');rect(20,5,4,4,'#c37569')}}else if(g.slot==='wall'){rect(8,5,24,23,g.color);for(let a=10;a<32;a+=6)rect(a,5,1,23,'#ffffff55');rect(8,26,24,3,ink)}else if(g.slot==='rug'){rect(5,8,30,19,g.color);rect(8,11,24,13,'#d4d6b3');rect(11,14,18,7,g.color);for(let a=6;a<35;a+=4){rect(a,5,1,3,ink);rect(a,27,1,3,ink)}}else if(g.slot==='plant'){rect(15,19,13,10,'#b8805e');rect(20,7,3,14,'#67835d');rect(12,9,8,5,g.color);rect(23,4,8,6,g.color);rect(17,1,6,8,g.color)}else if(g.slot==='lamp'){rect(19,12,3,15,ink);rect(13,26,16,3,ink);rect(12,7,18,8,g.color);rect(15,4,12,4,g.color);rect(13,14,16,2,'#fff1bc')}else{rect(7,4,26,25,ink);rect(9,6,22,21,'#cba879');rect(9,15,22,3,ink);for(let a=11;a<30;a+=6)rect(a,8,4,7,['#8fa486','#c58c76','#9aacb8'][Math.floor(a/6)%3])}return c}
+function productArt(g){if(g.slot==='shelf')return shelfProductArt();if(g.slot==='window')return windowProductArt(g);const c=document.createElement('canvas');c.width=40;c.height=32;const x=c.getContext('2d');const rect=(a,b,w,h,color)=>{x.fillStyle=color;x.fillRect(a,b,w,h)};const ink='#6c5944';if(g.slot==='floor'){drawShopFloor(x,g,40,32);return c}if(g.id==='christmasTree'){rect(18,24,5,6,ink);for(let i=0;i<4;i++)rect(18-i*3,6+i*5,5+i*6,6,'#527957');rect(19,2,3,5,'#efcc70');rect(13,17,3,3,'#c47459');rect(24,22,3,3,'#efcc70');rect(5,26,9,6,'#b95546');return c}if(g.id==='christmasLights'){rect(7,8,26,2,ink);for(let i=8;i<33;i+=6)rect(i,10,3,4,i%2?'#b95546':'#e5bd65');rect(14,17,14,12,'#527957');rect(18,20,6,6,'#eee2c8');rect(18,17,5,3,'#b95546');return c}if(g.theme){const p=furnitureThemes[g.theme];rect(5,8,30,20,p.wood);rect(7,10,26,15,p.light);if(g.slot==='window'){rect(13,9,14,16,'#add1cf');rect(19,9,2,16,p.trim);rect(13,16,14,2,p.trim);rect(6,7,6,20,p.cloth);rect(28,7,6,20,p.cloth)}else if(g.slot==='tv'){rect(9,3,22,16,ink);rect(11,5,18,12,'#839d98');rect(8,24,24,2,p.trim)}else if(g.slot==='bed'){rect(8,12,24,12,p.cloth);rect(12,14,16,8,p.trim)}else if(g.slot==='desk'){rect(8,27,3,4,ink);rect(29,27,3,4,ink);rect(10,4,12,5,p.trim);rect(25,2,5,7,p.cloth)}else{rect(7,17,26,2,ink);for(let a=10;a<30;a+=7){rect(a,11,5,5,p.cloth);rect(a,21,5,4,p.trim)}}return c}if(g.type==='wear'){if(g.id==='bow'){rect(8,11,10,9,g.color);rect(22,11,10,9,g.color);rect(17,13,6,5,'#eed3c4');rect(10,12,3,3,'#ecc4c2')}else if(g.id==='beret'){rect(8,13,25,9,g.color);rect(12,9,17,5,g.color);rect(22,6,3,5,ink);rect(8,21,25,3,ink);rect(13,12,11,2,'#d9ae7b')}else{rect(12,6,16,19,g.color);rect(8,9,24,8,g.color);rect(14,7,12,3,'#e5d6ad');rect(17,15,6,7,'#ddcfaa');rect(12,25,16,2,ink)}}else if(g.type==='food'){if(g.id==='fish'){rect(7,17,27,6,'#c0c5b1');rect(12,12,15,8,g.color);rect(27,10,5,11,g.color);rect(14,14,2,2,ink);rect(16,15,8,1,'#d7e2d4')}else{rect(10,22,23,3,'#a7b5b4');rect(13,12,17,11,g.color);rect(16,8,11,5,g.color);rect(15,12,13,3,'#b97e50');rect(20,5,4,4,'#c37569')}}else if(g.slot==='wall'){rect(8,5,24,23,g.color);for(let a=10;a<32;a+=6)rect(a,5,1,23,'#ffffff55');rect(8,26,24,3,ink)}else if(g.slot==='rug'){rect(5,8,30,19,g.color);rect(8,11,24,13,'#d4d6b3');rect(11,14,18,7,g.color);for(let a=6;a<35;a+=4){rect(a,5,1,3,ink);rect(a,27,1,3,ink)}}else if(g.slot==='plant'){rect(15,19,13,10,'#b8805e');rect(20,7,3,14,'#67835d');rect(12,9,8,5,g.color);rect(23,4,8,6,g.color);rect(17,1,6,8,g.color)}else if(g.slot==='lamp'){rect(19,12,3,15,ink);rect(13,26,16,3,ink);rect(12,7,18,8,g.color);rect(15,4,12,4,g.color);rect(13,14,16,2,'#fff1bc')}else{rect(7,4,26,25,ink);rect(9,6,22,21,'#cba879');rect(9,15,22,3,ink);for(let a=11;a<30;a+=6)rect(a,8,4,7,['#8fa486','#c58c76','#9aacb8'][Math.floor(a/6)%3])}return c}
 function switchTab(name){activeTab=name;for(const b of document.querySelectorAll('[data-tab]')){const on=b.dataset.tab===name;b.classList.toggle('selected',on);b.setAttribute('aria-selected',String(on))}for(const n of ['shop','album','closet','patterns','studio','bunny'])$(n+'Panel').hidden=n!==name;if(name==='patterns')paintEditor();if(name==='studio')renderStudio();if(name==='bunny'){renderBunnyWardrobe();renderFloorVisits()}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{shopFilter=b.dataset.shop;document.querySelectorAll('[data-shop]').forEach(el=>el.classList.toggle('selected',el===b));renderShop()});
@@ -330,7 +384,7 @@ function stampCanvas(o,photo=false){const c=document.createElement('canvas');c.w
 function appendAnimalTalk(box,o,status){const talk=state.mail.talk||(state.mail.talk={}),choices=o.choices||['最近忙什么？','衣服做好就寄给你'],answers=o.answers||['还在准备呢，东西总是收不齐。等忙完这件事，写信告诉你结果！','好呀，谢谢！收到以后我试试大小，再告诉你穿着怎么样。'];const dialogue=document.createElement('p');dialogue.className='animal-dialogue';dialogue.textContent=Number.isInteger(talk[o.id])?o.from+'：「'+answers[talk[o.id]]+'」':'寄出前，和这位邻居聊两句。';box.append(dialogue);if(!['sent','arrived','claimed'].includes(status)){const row=document.createElement('div');row.className='animal-choices';choices.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(talk[o.id]===i));b.onclick=()=>{talk[o.id]=i;save();renderOrders()};row.append(b)});box.append(row)}}
 function renderOrders(){$('mailFilter').value=state.mail.filter;$('orders').replaceChildren();$('postcards').replaceChildren();const all=filteredLetters(),pages=Math.max(1,Math.ceil(all.length/3));state.mail.page=Math.min(state.mail.page,pages-1);$('mailPage').textContent=(state.mail.page+1)+' / '+pages;$('mailPrev').disabled=state.mail.page===0;$('mailNext').disabled=state.mail.page>=pages-1;for(const o of all.slice(state.mail.page*3,state.mail.page*3+3)){const status=state.orders[o.id],box=document.createElement('article');box.className='order letter';box.append(stampCanvas(o));const sender=document.createElement('small');sender.textContent=o.from;const title=document.createElement('strong');title.textContent=o.title;const story=document.createElement('p');story.textContent=o.request;const needs=document.createElement('p');needs.className='letter-needs';needs.textContent=themes[o.theme].prefix+recipes[o.recipe].name+' · 回礼 '+o.coins+' ◈';const b=document.createElement('button');b.textContent=status==='accepted'?'继续这份编织':status==='ready'?'打包寄出':status==='sent'?'在路上 · 等待回信':status==='arrived'?'拆开回信，领取回礼':status==='claimed'?'明信片已收好':'接下这封来信';b.disabled=status==='sent'||status==='claimed';b.onclick=()=>acceptLetter(o);box.append(animalIdentity(o,sender),title,story,needs,b);if(o.inspiration){const note=document.createElement('small');note.textContent=o.inspiration;box.append(note)}appendAnimalTalk(box,o,status);$('orders').append(box)}if(!all.length){const p=document.createElement('p');p.className='section-note';p.textContent=state.mail.filter==='active'?'暂时没有往来的信，去看看新来信吧。':state.mail.filter==='done'?'第一封明信片还在路上。':'这一批信都接过啦。新的故事会从回信里继续。';$('orders').append(p)}for(const o of orderDefs){if(state.orders[o.id]!=='claimed')continue;const letter=document.createElement('article');letter.className='postcard';letter.append(stampCanvas(o,true));const h=document.createElement('h3');h.textContent='✉ '+o.title;const body=document.createElement('p');body.textContent=o.body+(o.answers&&Number.isInteger(state.mail.talk?.[o.id])?' 关于那天的约定：'+o.answers[state.mail.talk[o.id]]:'');const from=document.createElement('small');from.textContent=o.from;const caption=document.createElement('small');caption.className='photo-caption';caption.textContent='📷 '+o.place+' · '+recipes[o.recipe].name+'已收到';letter.append(h,caption,body,animalIdentity(o,from));$('postcards').append(letter)}}
 $('mailSeries').onchange=()=>{state.mail.page=0;renderOrders()};$('mailFilter').onchange=()=>{state.mail.filter=$('mailFilter').value;state.mail.page=0;save();renderOrders()};$('mailPrev').onclick=()=>{state.mail.page=Math.max(0,state.mail.page-1);save();renderOrders()};$('mailNext').onclick=()=>{state.mail.page++;save();renderOrders()};
-function renderLists(){renderShop();renderAlbum();renderOrders();renderStudio();renderBunnyWardrobe()}
+function renderLists(){renderBunnyPocket();renderShop();renderAlbum();renderOrders();renderStudio();renderBunnyWardrobe()}
 let showingGift=false;
 $('basket').onclick=()=>{showingGift=false;renderBasket();$('giftDialog').showModal()};$('closeGift').onclick=()=>$('giftDialog').close();
 function renderBasket(){const content=$('giftContent');content.replaceChildren();const p=document.createElement('p');p.textContent=state.gifts.length?'小花悄悄攒下了 '+state.gifts.length+' 份心意。编织奖励已到账，作品已自动保存。':'篮子暂时空空的。开始织一件，让小花给你一点惊喜。';content.append(p);$('unwrap').textContent='拆开一份礼物';$('unwrap').disabled=!state.gifts.length}
@@ -516,6 +570,21 @@ const shelfNote=document.createElement('p');shelfNote.className='quiet-note';she
 const shelfSlots=document.createElement('div');shelfSlots.className='shelf-slots';
 shelfControls.append(shelfHeading,shelfNote,shelfSlots);roomArrangement.after(shelfControls);
 for(let i=0;i<3;i++){const label=document.createElement('label');label.textContent=['左边','中间','右边'][i];const preview=document.createElement('canvas');preview.id='shelfPreview'+i;preview.width=96;preview.height=96;preview.setAttribute('aria-hidden','true');const select=document.createElement('select');select.id='shelfSlot'+i;select.setAttribute('aria-label',label.textContent+'展示作品');select.onchange=()=>{const id=select.value;if(id&&!collectionEntries().some(g=>g.id===id&&g.count>0))return;state.shelfSlots[i]=id;save();renderShelfChoices();drawRoom(performance.now())};label.append(preview,select);shelfSlots.append(label)}
+// One open shelf silhouette for the shop and the room; the wall remains visible.
+function drawOpenCraftShelf(ctx,x,y){
+ const r=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x+a,y+b,w,h)};
+ r(3,42,82,2,'#70563f25');
+ for(const a of [9,71]){r(a,37,4,13,'#a58762');r(a+4,41,5,3,'#a58762');r(a+1,38,2,9,'#d5b78c')}
+ r(0,37,88,5,'#a58762');r(1,36,86,2,'#ead4b0');r(2,38,84,2,'#c6a67b');
+ for(const a of [14,42,70]){r(a,7,2,5,'#a58762');r(a-1,7,4,2,'#e5c89a')}
+}
+function shelfProductArt(){
+ const source=document.createElement('canvas');source.width=96;source.height=56;
+ drawOpenCraftShelf(source.getContext('2d'),4,1);
+ const c=document.createElement('canvas');c.width=80;c.height=64;
+ const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(source,0,8,80,47);return c;
+}
+
 function roomShelfItems(){const owned=new Map(collectionEntries().filter(g=>g.count>0).map(g=>[g.id,g]));return (state.shelfSlots||['','','']).map(id=>owned.get(id)||null)}
 function renderShelfChoices(){if(!$('shelfArrangement'))return;shelfControls.hidden=!(state.inventory.shelf>0);if(shelfControls.hidden)return;const items=collectionEntries().filter(g=>g.count>0);const options=[['','留空'],...items.map(g=>[g.id,itemTitle(g)+' · '+g.rank])],version=JSON.stringify(options);shelfNote.textContent=(state.equipped.shelf?'展示架已摆放。':'展示架已收起，摆放后会显示这些作品。')+'三个位置独立选择，不消耗作品，也不影响穿戴。';const selected=roomShelfItems();for(let i=0;i<3;i++){const select=$('shelfSlot'+i);if(select.dataset.version!==version){select.replaceChildren(...options.map(([id,name])=>new Option(name,id)));select.dataset.version=version}select.value=selected[i]?.id||'';const canvas=$('shelfPreview'+i);canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);if(selected[i])drawItem(canvas,selected[i])}}
 
@@ -572,7 +641,13 @@ for(const x of [209,280]){box(x,249,4,13,wood);box(x,249,4,2,'#8b735b')}
 frameBox(202,188,88,65,tv.light,wood,1);box(204,190,84,2,tv.trim);
 frameBox(206,194,80,15,'#ab906c',wood,1);box(208,195,76,2,'#967d61');
 box(213,201,25,5,'#e7dbbd');box(215,198,20,3,'#a4b9a5');box(245,200,32,6,'#777b72');box(248,202,19,1,'#aeb9a6');
-for(const x of [206,247]){frameBox(x,212,39,36,tv.trim,tv.wood,1);box(x+3,215,33,1,'#fff7e6');box(x+16,227,6,2,wood);box(x+2,245,35,2,'#e4d6b9')}
+for(const x of [206,247]){
+box(x,212,39,36,tv.wood);box(x+1,213,37,34,tv.trim);
+// Recessed panel: shadow above, a narrow light edge below.
+box(x+4,217,31,25,tv.light);box(x+4,217,31,1,tv.wood);box(x+4,218,1,24,tv.wood);
+box(x+5,241,29,1,tv.trim);box(x+17,226,5,5,'#927555');box(x+17,226,4,3,'#d8b782');box(x+18,226,2,1,'#f4dfb2');
+}
+box(243,213,2,35,'#91795e');
 frameBox(199,184,94,6,tv.light,wood,1);box(201,185,90,2,tv.trim);
 frameBox(202,125,88,53,'#f3e7d2','#9e8d75',2);
 drawInteractiveTV(t);
@@ -584,11 +659,14 @@ for(const x of [282,357]){box(x,296,6,14,wood);box(x+1,299,2,9,gold)}
 box(286,199,70,4,'#7c8d69');box(280,203,82,5,'#7c8d69');
 frameBox(276,208,90,86,'#9dae84','#7c8d69',2);
 box(282,206,78,6,'#bdc99f');box(279,214,4,48,'#b3c397');
-frameBox(286,215,70,56,'#b6c49b','#94a67c',1);
-box(291,217,60,3,'#d2ddbb');box(289,224,2,38,'#c8d4ad');
-for(const x of [302,338]){box(x,239,3,2,'#91a37b');box(x,241,3,1,'#d5dfbc')}
-frameBox(282,271,80,27,'#a8ba8f','#7d906c',2);
-box(287,273,70,5,'#c6d3ad');box(287,294,70,2,'#8a9c75');
+// Broad cloth clusters and soft corners, rather than nested cabinet-like frames.
+box(292,215,58,3,'#cbd6b1');box(287,218,68,46,'#b6c49b');
+box(290,216,62,9,'#bfcca6');box(285,224,4,35,'#a5b78b');
+box(290,264,62,4,'#8e9f78');box(294,268,54,2,'#83966e');
+for(const x of [302,338]){box(x,239,3,2,'#91a37b');box(x-2,237,2,1,'#a5b58d');box(x+3,242,2,1,'#cbd6b1')}
+box(282,271,80,27,'#8d9f76');box(286,272,72,22,'#b7c79e');
+box(290,272,64,4,'#cbd7b3');box(286,289,72,5,'#a4b78a');
+box(288,296,68,2,'#7d906c');box(290,279,2,7,'#a4b78a');box(352,280,2,6,'#a4b78a');
 for(const x of [270,359]){frameBox(x,257,15,43,'#a2b489','#7c8d69',2);box(x+2,259,11,7,'#ced9b3');box(x+3,270,2,25,'#bdcba1')}
 if(state.equipped.sofaTextile)drawSofaCover(rc,state.equipped.sofaTextile);
 frameBox(280,259,15,40,'#f0e4c5','#c5b68f',1);
@@ -611,8 +689,11 @@ box(582,155,14,15,'#f8efd8');box(584,153,10,2,'#d8c5a3');box(584,158,10,2,'#c5b9
 box(492,171,112,4,st.wood);box(492,171,112,2,st.light);
 // Two wide baskets; soft yarn clusters peek out above their rims.
 for(const [x,c1,c2] of [[500,'#d5a899','#b6c7b1'],[550,'#d9bf8e','#b7c7ce']]){
-box(x+4,183,17,14,c1);box(x+2,186,21,9,c1);box(x+22,186,18,12,c2);box(x+25,183,11,3,c2);
-box(x+6,186,10,1,'#fff4dd88');box(x+26,188,9,1,'#fff4dd88');
+// Rounded skeins: one light strand, one shaded lower edge.
+box(x+6,183,11,2,c1);box(x+3,185,17,10,c1);box(x+5,195,13,2,c1);
+box(x+25,185,10,2,c2);box(x+22,187,16,10,c2);
+box(x+7,185,7,1,'#fff4dd88');box(x+5,189,10,1,'#fff4dd66');
+box(x+25,188,9,1,'#fff4dd88');box(x+28,191,7,1,'#fff4dd66');
 frameBox(x,194,46,18,'#cbb08a','#ad906d',1);box(x+1,194,44,3,'#e2c9a3');
 for(let yy=201;yy<212;yy+=5)box(x+2,yy,42,1,'#bda27f');
 for(let xx=x+5;xx<x+44;xx+=8)box(xx,198,1,13,'#ead5b1');
@@ -629,11 +710,20 @@ box(567,114,29,5,'#bec8af');box(570,110,24,4,'#f3e5c8');
 const d=furniturePalette('desk');
 box(393,275,84,4,'#70563f22');
 for(const x of [397,466]){box(x,236,5,40,wood);box(x+1,240,2,32,d.light)}
-frameBox(394,232,79,15,d.light,wood,1);box(398,235,71,2,d.trim);box(428,240,10,2,gold);
+box(394,232,79,15,wood);box(396,234,75,12,d.light);
+box(398,234,71,1,d.trim);box(398,244,71,2,d.wood);
+box(426,238,14,4,d.wood);box(428,238,10,2,'#e1c18b');box(428,237,10,1,'#f5e3bc');
 frameBox(389,226,90,7,d.light,wood,1);box(392,227,84,2,d.trim);
 frameBox(400,217,28,9,'#f2e7cc','#b79b74',1);box(413,219,1,6,'#c7b493');
 for(let y=220;y<225;y+=2)box(402,y,8,1,'#baa98a');
-frameBox(455,215,10,11,d.cloth,wood,1);line(458,216,457,207,wood);line(462,216,464,208,gold);
+// A ceramic pencil pot and tea cup: stepped curves and quiet highlights.
+box(455,215,10,9,d.cloth);box(457,224,6,2,d.cloth);box(456,215,8,2,'#71877c');box(456,218,2,5,d.trim);
+line(458,216,457,207,wood);line(462,216,464,208,gold);
+box(435,225,15,1,d.wood);box(434,223,16,2,'#e7d7b9');
+box(436,215,10,8,'#f6ecda');box(438,223,6,1,'#d7c4a5');box(437,215,8,2,'#b29272');
+box(446,217,4,5,'#e6d5b8');box(446,218,2,2,d.light);box(437,218,1,4,'#fff8e9');
+// The story reward becomes a real, small scene keepsake.
+if(state.bunny.pocketStory?.stage===3)drawPocketAcorn(rc,417,213);
 
 
 // A soft low nest: stepped oval cushion with a padded back and open front.
@@ -642,18 +732,28 @@ box(516,329,88,3,'#70563f18');
 box(526,295,69,3,'#b8ad91');box(518,298,85,4,'#b8ad91');box(513,302,95,19,'#b8ad91');
 box(520,300,81,5,bed.light);box(516,305,89,15,bed.light);
 box(528,299,64,3,bed.trim);box(522,304,76,3,bed.cloth);box(519,307,82,14,bed.cloth);
-box(524,308,72,11,'#e2d8bd');box(528,309,64,8,'#f5ebd4');
+box(525,308,70,11,'#e2d8bd');box(530,307,59,10,'#f5ebd4');box(526,311,68,6,'#f5ebd4');box(533,316,54,3,'#ece0c5');box(529,309,2,3,'#d3c6aa');box(589,311,2,3,'#d3c6aa');
 box(513,315,7,7,bed.light);box(601,315,7,7,bed.light);
 box(518,320,85,7,bed.light);box(524,327,73,2,'#b8ad91');box(522,321,77,2,bed.trim);
 box(549,323,20,3,'#e7d3b5');box(557,323,3,2,'#c7b08e');
 
 // Yarn basket beside the chair.
-frameBox(397,283,38,30,'#bd915a',wood,2);for(let x=400;x<434;x+=5)box(x,287,2,24,'#e0b67a');for(let y=290;y<313;y+=5)box(399,y,34,1,'#8c623e');yarn(399,277,'#b86e62');yarn(416,275,themes[state.theme].color);box(396,288,40,3,gold);
+box(400,314,33,2,'#70563f22');box(398,288,37,19,'#a78056');box(401,307,31,5,'#a78056');
+box(400,290,33,17,'#c4a078');box(403,307,27,3,'#c4a078');
+for(let y=296;y<308;y+=5)box(402,y,29,1,'#a98a65');
+for(let x=405;x<431;x+=8)box(x,292,1,15,'#dec09a');
+for(const [x,y,c] of [[400,277,'#c38d83'],[416,275,themes[state.theme].color]]){
+box(x+3,y,10,2,c);box(x,y+2,16,12,c);box(x+3,y+14,10,2,c);
+box(x+4,y+3,7,1,'#f9ecd188');box(x+2,y+7,10,1,'#f9ecd155');box(x+5,y+10,9,1,'#70563f33')}
+line(425,280,429,267,'#a48662',1);line(429,281,434,269,'#c5a57c',1);
+box(397,289,39,3,'#dcc09a');box(400,292,33,1,'#b59268');
 frameBox(55,310,47,14,'#7b9f9b','#466b69',2);box(59,312,39,3,'#dacb9e');
 if(state.equipped.plant)plant(198,235,.8);if(state.equipped.lamp){rc.save();rc.translate(-65,0);box(458,177,3,111,wood);box(447,285,24,4,wood);frameBox(442,157,35,23,'#e8c88c',wood,2);box(447,153,25,6,cream);rc.restore()}
-if(state.equipped.shelf){frameBox(390,128,82,39,'#b68c5d',wood,2);roomShelfItems().forEach((g,i)=>{if(g)rc.drawImage(cachedArt(g),394+i*24,132,24,26)});box(389,164,84,4,gold)}
+if(state.equipped.shelf){drawOpenCraftShelf(rc,388,128);roomShelfItems().forEach((g,i)=>{if(g){rc.drawImage(cachedArt(g),390+i*28,140,24,24)}})}
 drawChristmasDecor(t);drawCat(t);
-if(!state.sleeping&&Math.abs(catX-320)<3){box(272,282,10,17,'#a2b489');box(361,282,10,17,'#a2b489');box(274,282,6,2,'#ced9b3');box(363,282,6,2,'#ced9b3')}
+if(!state.sleeping&&Math.abs(catX-320)<3){
+if(state.equipped.sofaTextile){rc.save();rc.beginPath();rc.rect(272,282,10,17);rc.rect(361,282,10,17);rc.clip();drawSofaCover(rc,state.equipped.sofaTextile);rc.restore()}
+else{box(272,282,10,17,'#a2b489');box(361,282,10,17,'#a2b489');box(274,282,6,2,'#ced9b3');box(363,282,6,2,'#ced9b3')}}
 if(state.sleeping&&Math.abs(catX-555)<3){box(518,320,85,7,bed.light);box(522,321,77,2,bed.trim);box(549,323,20,3,'#e7d3b5')}drawBunny(t);drawCuteDetails(t);if(state.sleeping)box(0,0,640,360,'#28375222');
 }
 function drawCuteDetails(t){
